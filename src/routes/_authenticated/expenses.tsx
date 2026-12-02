@@ -9,12 +9,12 @@ import type { Expense } from "@/lib/types";
 export const Route = createFileRoute("/_authenticated/expenses")({
   head: () => ({
     meta: [
-      { title: "Expenses — CFO.ai" },
+      { title: "Expenses — Wealth Catalyst" },
       {
         name: "description",
         content: "Track spending by category and vendor so the expense intelligence agent can flag anomalies.",
       },
-      { property: "og:title", content: "Expenses — CFO.ai" },
+      { property: "og:title", content: "Expenses — Wealth Catalyst" },
       { property: "og:description", content: "Categorised spend with anomaly-ready detail." },
     ],
   }),

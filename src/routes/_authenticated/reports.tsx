@@ -23,13 +23,13 @@ import { formatCurrency, formatDate } from "@/lib/format";
 export const Route = createFileRoute("/_authenticated/reports")({
   head: () => ({
     meta: [
-      { title: "Reports — CFO.ai" },
+      { title: "Financial Briefings & Reports — Wealth Catalyst" },
       {
         name: "description",
-        content: "Generate a board-ready profit & loss, cash flow and CFO briefing PDF in one click.",
+        content: "Generate an institutional-grade financial briefing PDF in one click.",
       },
-      { property: "og:title", content: "Reports — CFO.ai" },
-      { property: "og:description", content: "Export a full CFO briefing as PDF or CSV." },
+      { property: "og:title", content: "Financial Briefings & Reports — Wealth Catalyst" },
+      { property: "og:description", content: "Export a full financial briefing as PDF or CSV." },
     ],
   }),
   component: ReportsPage,
@@ -80,7 +80,7 @@ function ReportsPage() {
       const doc = new jsPDF();
       const name = snapshot.business?.name ?? "Your business";
       doc.setFontSize(18);
-      doc.text("CFO.ai — Financial Briefing", 14, 20);
+      doc.text("Wealth Catalyst — Executive Financial Briefing", 14, 20);
       doc.setFontSize(11);
       doc.text(`${name} · generated ${formatDate(new Date())}`, 14, 28);
 

@@ -8,12 +8,12 @@ import type { Customer, Supplier } from "@/lib/types";
 export const Route = createFileRoute("/_authenticated/contacts")({
   head: () => ({
     meta: [
-      { title: "Customers & suppliers — CFO.ai" },
+      { title: "Customers & suppliers — Wealth Catalyst" },
       {
         name: "description",
         content: "Manage the customers who owe you and the suppliers you pay, with terms and contact details.",
       },
-      { property: "og:title", content: "Customers & suppliers — CFO.ai" },
+      { property: "og:title", content: "Customers & suppliers — Wealth Catalyst" },
       { property: "og:description", content: "Your receivables and payables relationships in one place." },
     ],
   }),

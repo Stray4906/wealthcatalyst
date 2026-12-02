@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { useTheme } from "@/components/theme-provider";
 import { useNotifications } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { WealthCatalystLogo } from "@/components/wealth-catalyst-logo";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -53,11 +54,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       >
         <div className="flex items-center justify-between px-5 py-5">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-[var(--shadow-glow)]">
-              <Sparkles className="size-4.5" />
-            </span>
-            <span className="text-[17px] font-bold tracking-tight">CFO.ai</span>
+          <Link to="/dashboard" className="flex items-center">
+            <WealthCatalystLogo size="md" />
           </Link>
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(false)}>
             <X className="size-4" />
@@ -73,16 +71,19 @@ export function AppShell({ children }: { children: ReactNode }) {
                 to={item.to}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                  "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200",
                   active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-[var(--shadow-soft)]"
-                    : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+                    ? "bg-primary/10 text-primary border border-primary/20 shadow-[0_1px_12px_rgba(212,175,55,0.12)] font-semibold"
+                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                 )}
               >
-                <item.icon className={cn("size-4.5", active && "text-primary")} />
+                {active && (
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-gradient-to-b from-amber-300 to-amber-500" />
+                )}
+                <item.icon className={cn("size-4.5 transition-colors", active ? "text-primary" : "text-muted-foreground group-hover:text-foreground")} />
                 <span className="flex-1">{item.label}</span>
                 {item.to === "/notifications" && unread > 0 && (
-                  <Badge className="h-5 min-w-5 justify-center rounded-full px-1.5 text-[11px]">
+                  <Badge className="h-5 min-w-5 justify-center rounded-full px-1.5 text-[11px] bg-primary text-primary-foreground">
                     {unread}
                   </Badge>
                 )}
@@ -92,10 +93,16 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="border-t border-sidebar-border p-3">
-          <div className="glass rounded-xl p-3">
-            <p className="text-xs font-semibold">7 agents online</p>
+          <div className="surface rounded-xl p-3 border-border/80 bg-card/60 backdrop-blur-sm">
+            <div className="flex items-center gap-2">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-amber-500" />
+              </span>
+              <p className="text-xs font-semibold tracking-tight text-foreground">7 Agents Operational</p>
+            </div>
             <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-              Cash flow, expenses, invoices, health, tax, advisor and chat orchestration.
+              Cash flow, expenses, invoice predictions, tax & advisor intelligence.
             </p>
           </div>
         </div>
@@ -110,7 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
 
       <div className="lg:pl-[264px]">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border/70 bg-background/70 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border/70 bg-background/80 px-4 backdrop-blur-xl sm:px-6">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}>
             <Menu className="size-5" />
           </Button>
@@ -122,13 +129,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button variant="ghost" size="icon" className="relative" aria-label="Alerts">
               <Bell className="size-4.5" />
               {unread > 0 && (
-                <span className="absolute right-2 top-2 size-2 rounded-full bg-destructive" />
+                <span className="absolute right-2 top-2 size-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(212,175,55,0.8)]" />
               )}
             </Button>
           </Link>
           <Link to="/chat">
-            <Button className="gap-2">
-              <Sparkles className="size-4" /> Ask your CFO
+            <Button className="gap-2 shadow-sm font-medium">
+              <Sparkles className="size-4" /> Ask Wealth AI
             </Button>
           </Link>
         </header>

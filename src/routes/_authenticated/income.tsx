@@ -9,9 +9,9 @@ import type { Income } from "@/lib/types";
 export const Route = createFileRoute("/_authenticated/income")({
   head: () => ({
     meta: [
-      { title: "Income — CFO.ai" },
+      { title: "Income — Wealth Catalyst" },
       { name: "description", content: "Record and review every revenue stream feeding your AI CFO." },
-      { property: "og:title", content: "Income — CFO.ai" },
+      { property: "og:title", content: "Income — Wealth Catalyst" },
       { property: "og:description", content: "Track revenue by source, category and customer." },
     ],
   }),

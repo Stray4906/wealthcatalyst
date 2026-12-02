@@ -100,12 +100,12 @@ export const EXPENSE_CATEGORIES = [
   "Professional Fees",
   "Logistics",
   "Miscellaneous",
-  // Banking / HDFC Bank specific
-  "IT & Technology",
-  "Credit Provisions",
-  "ATM Operations",
-  "Regulatory Compliance",
-  "Payment Processing",
+  // Geosense & Tech specific
+  "Cloud & Infrastructure",
+  "Sensor Hardware & Spares",
+  "Drone Operations & Fuel",
+  "Satellite Imagery & Maps",
+  "Equipment Maintenance",
 ];
 
 export const INCOME_CATEGORIES = [
@@ -116,10 +116,9 @@ export const INCOME_CATEGORIES = [
   "Consulting",
   "Interest Income",
   "Other Income",
-  // Banking / HDFC Bank specific
-  "Net Interest Income",
-  "Fee & Commission Income",
-  "Treasury Income",
-  "Foreign Exchange Income",
-  "Bancassurance Income",
+  // Geosense & Tech specific
+  "Drone Surveying & LiDAR",
+  "GIS Analytics Platform",
+  "Geotechnical Monitoring",
+  "Satellite Data Processing",
 ];

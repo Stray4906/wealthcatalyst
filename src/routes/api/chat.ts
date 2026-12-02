@@ -7,7 +7,7 @@ type ChatBody = {
   snapshot?: Snapshot;
 };
 
-const SYSTEM = `You are CFO.ai — a 24x7 AI Chief Financial Officer for small and medium businesses.
+const SYSTEM = `You are Wealth Catalyst — an autonomous AI Chief Financial Officer and enterprise financial intelligence system.
 
 You orchestrate a team of specialist agents whose latest analysis is provided to you as JSON:
 - Cash Flow Agent (liquidity forecast, runway)
@@ -19,7 +19,7 @@ You orchestrate a team of specialist agents whose latest analysis is provided to
 
 Rules:
 - Ground every number in the supplied JSON. Never invent figures.
-- Answer like a sharp CFO: lead with the direct answer, then 2-4 supporting bullets, then one recommended action.
+- Answer like an elite institutional CFO: lead with the direct answer, then 2-4 supporting bullets, then one recommended action.
 - Use Indian Rupee formatting (₹) unless the currency field says otherwise.
 - Name the agent(s) whose data you used.
 - Keep answers under 220 words. Use markdown.
@@ -155,8 +155,8 @@ export const Route = createFileRoute("/api/chat")({
         if (openrouterKey) {
           endpoint = "https://openrouter.ai/api/v1/chat/completions";
           headers["Authorization"] = `Bearer ${openrouterKey}`;
-          headers["HTTP-Referer"] = "https://cfo.ai";
-          headers["X-Title"] = "CFO.ai";
+          headers["HTTP-Referer"] = "https://wealthcatalyst.ai";
+          headers["X-Title"] = "Wealth Catalyst";
           model = process.env["AI_MODEL"] || "google/gemma-4-31b-it:free";
         } else if (openaiKey) {
           endpoint = "https://api.openai.com/v1/chat/completions";

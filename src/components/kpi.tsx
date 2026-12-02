@@ -20,10 +20,10 @@ export function KpiCard({
   onClick?: (() => void) | undefined;
 }) {
   const toneClass = {
-    neutral: "text-primary bg-primary-soft",
-    positive: "text-success bg-success/10",
-    negative: "text-destructive bg-destructive/10",
-    warning: "text-warning bg-warning/12",
+    neutral: "text-amber-400 bg-amber-400/10 border border-amber-400/20",
+    positive: "text-emerald-400 bg-emerald-500/10 border border-emerald-500/20",
+    negative: "text-rose-400 bg-rose-500/10 border border-rose-500/20",
+    warning: "text-amber-300 bg-amber-500/15 border border-amber-400/25",
   }[tone];
 
   return (
@@ -31,30 +31,30 @@ export function KpiCard({
       type="button"
       onClick={onClick}
       className={cn(
-        "surface group w-full p-5 text-left transition-all duration-300 animate-rise",
-        onClick && "hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]",
+        "surface group relative w-full p-5 text-left transition-all duration-300 animate-rise hover:border-primary/40 hover:shadow-[0_4px_24px_-4px_rgba(212,175,55,0.15)]",
+        onClick && "hover:-translate-y-0.5",
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[13px] font-medium text-muted-foreground">{label}</p>
+        <p className="text-[13px] font-medium text-muted-foreground group-hover:text-foreground/90 transition-colors">{label}</p>
         <span className={cn("grid size-9 place-items-center rounded-xl", toneClass)}>
           <Icon className="size-4.5" />
         </span>
       </div>
-      <p className="num mt-3 text-[26px] font-bold leading-none">{value}</p>
+      <p className="num mt-3 text-[26px] font-bold tracking-tight text-foreground">{value}</p>
       <div className="mt-3 flex items-center gap-2 text-xs">
         {typeof delta === "number" && Number.isFinite(delta) && (
           <span
             className={cn(
               "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold",
-              delta >= 0 ? "bg-success/12 text-success" : "bg-destructive/12 text-destructive",
+              delta >= 0 ? "bg-emerald-500/15 text-emerald-400" : "bg-rose-500/15 text-rose-400",
             )}
           >
             {delta >= 0 ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
             {Math.abs(delta).toFixed(1)}%
           </span>
         )}
-        {footer && <span className="text-muted-foreground">{footer}</span>}
+        {footer && <span className="text-muted-foreground/80">{footer}</span>}
       </div>
     </button>
   );
@@ -89,8 +89,8 @@ export function GlassPanel({
 
 export function AgentBadge({ name }: { name: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-semibold text-primary">
-      <span className="size-1.5 rounded-full bg-primary" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 border border-primary/25 px-2.5 py-0.5 text-[11px] font-semibold text-primary shadow-[0_0_12px_rgba(212,175,55,0.15)]">
+      <span className="size-1.5 rounded-full bg-primary animate-pulse" />
       {name}
     </span>
   );

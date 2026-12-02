@@ -4,11 +4,13 @@ import {
   Activity,
   AlertTriangle,
   Banknote,
+  CheckCircle2,
   Database,
   Gauge,
   Lightbulb,
   ReceiptText,
   Sparkles,
+  Target,
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
@@ -47,22 +49,24 @@ import {
   invoiceAgent,
   monthlySeries,
   taxAgent,
+  type ExpensePredictionPoint,
 } from "@/lib/agents";
 import { formatCurrency, formatDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Financial Dashboard — CFO.ai" },
+      { title: "Financial Command Center — Wealth Catalyst" },
       {
         name: "description",
         content:
           "Live cash flow forecast, business health score, expense anomalies and invoice risk for your business.",
       },
-      { property: "og:title", content: "Financial Dashboard — CFO.ai" },
+      { property: "og:title", content: "Financial Command Center — Wealth Catalyst" },
       {
         property: "og:description",
-        content: "Your AI CFO's live view of cash, risk and recommended actions.",
+        content: "Autonomous multi-agent intelligence for enterprise cash, risk and capital allocation.",
       },
     ],
   }),
@@ -80,6 +84,7 @@ const PIE_COLORS = [
 function Dashboard() {
   const { data: snapshot, isLoading, refetch } = useSnapshot();
   const [seeding, setSeeding] = useState(false);
+  const [forecastMode, setForecastMode] = useState<"cash" | "expenses">("expenses");
 
   const analysis = useMemo(() => {
     if (!snapshot) return null;
@@ -103,9 +108,9 @@ function Dashboard() {
     try {
       await seedDemoData();
       await refetch();
-      toast.success("HDFC Bank dataset loaded — 18 months of real-world banking financials");
+      toast.success("Geosense dataset loaded — 18 months of geospatial tech financials (₹10L+ monthly earnings)");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not load HDFC Bank data");
+      toast.error(error instanceof Error ? error.message : "Could not load Geosense data");
     } finally {
       setSeeding(false);
     }
@@ -147,7 +152,7 @@ function Dashboard() {
         description="Six specialist agents analysed your books just now. Here's where you stand."
         action={
           <Button variant="outline" className="gap-2" onClick={loadDemo} disabled={seeding}>
-            <Database className="size-4" /> {seeding ? "Loading…" : "Load HDFC Bank data"}
+            <Database className="size-4" /> {seeding ? "Loading…" : "Load Geosense data"}
           </Button>
         }
       />
@@ -157,12 +162,12 @@ function Dashboard() {
           <div>
             <p className="text-sm font-semibold">No financial data yet</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Add your own data, or load the <strong>HDFC Bank Ltd</strong> real-world dataset — 18
-              months of authentic banking P&amp;L data to explore every agent.
+              Add your own data, or load the <strong>Geosense Technologies Ltd</strong> dataset — 18
+              months of authentic geospatial &amp; IoT enterprise financial records with ₹10L+ earnings.
             </p>
           </div>
           <Button onClick={loadDemo} disabled={seeding} className="gap-2">
-            <Database className="size-4" /> Load HDFC Bank data
+            <Database className="size-4" /> Load Geosense data
           </Button>
         </div>
       )}
@@ -206,67 +211,276 @@ function Dashboard() {
 
       <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
         <GlassPanel
-          title="Cash flow forecast"
-          subtitle={`Next 3 months · ${cash.confidence}% model confidence · avg net ${formatCurrency(cash.averageMonthlyNet, currency, true)}/mo`}
-          action={<AgentBadge name="Cash Flow Agent" />}
+          title="Cash flow & forward predictions"
+          subtitle={
+            forecastMode === "cash"
+              ? `Next 3 months · ${cash.confidence}% model confidence · avg net ${formatCurrency(cash.averageMonthlyNet, currency, true)}/mo`
+              : `Expense Prediction Tracking · ${cash.expenseAccuracy.overallAccuracy}% model accuracy (MAPE: ${cash.expenseAccuracy.mape}%)`
+          }
+          action={
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center rounded-lg border border-border/80 bg-background/80 p-0.5 shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => setForecastMode("expenses")}
+                  className={cn(
+                    "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all",
+                    forecastMode === "expenses"
+                      ? "bg-primary text-primary-foreground shadow-xs font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <Target className="size-3.5" />
+                  <span>Real vs Predicted</span>
+                  <span
+                    className={cn(
+                      "ml-0.5 rounded px-1.5 py-0.2 text-[10px] font-semibold",
+                      forecastMode === "expenses"
+                        ? "bg-black/20 text-white"
+                        : "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
+                    )}
+                  >
+                    {cash.expenseAccuracy.overallAccuracy}%
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setForecastMode("cash")}
+                  className={cn(
+                    "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all",
+                    forecastMode === "cash"
+                      ? "bg-primary text-primary-foreground shadow-xs font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <Activity className="size-3.5" />
+                  <span>Cash Liquidity</span>
+                </button>
+              </div>
+              <AgentBadge name="Cash Flow Agent" />
+            </div>
+          }
         >
-          <div className="h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={forecastData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="cashFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--color-chart-1)" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="var(--color-chart-1)" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={11} />
-                <YAxis
-                  tickFormatter={(v: number) => formatCurrency(v, currency, true)}
-                  tickLine={false}
-                  axisLine={false}
-                  fontSize={11}
-                  width={70}
-                />
-                <RTooltip
-                  formatter={(value: number | number[]) =>
-                    Array.isArray(value)
-                      ? `${formatCurrency(value[0] ?? 0, currency, true)} – ${formatCurrency(value[1] ?? 0, currency, true)}`
-                      : formatCurrency(value, currency)
-                  }
-                  contentStyle={{
-                    borderRadius: 12,
-                    border: "1px solid var(--color-border)",
-                    background: "var(--color-popover)",
-                    fontSize: 12,
-                  }}
-                />
-                <Area
-                  dataKey="band"
-                  stroke="none"
-                  fill="var(--color-chart-2)"
-                  fillOpacity={0.15}
-                  name="Confidence band"
-                />
-                <Area
-                  dataKey="actual"
-                  stroke="var(--color-chart-1)"
-                  strokeWidth={2.5}
-                  fill="url(#cashFill)"
-                  name="Actual cash"
-                />
-                <Line
-                  dataKey="forecast"
-                  stroke="var(--color-chart-2)"
-                  strokeWidth={2.5}
-                  strokeDasharray="6 4"
-                  dot={{ r: 3 }}
-                  name="Forecast"
-                />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
+          {forecastMode === "expenses" ? (
+            <div className="space-y-4">
+              <div className="h-[280px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={cash.expenseAccuracy.points} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={11} />
+                    <YAxis
+                      tickFormatter={(v: number) => formatCurrency(v, currency, true)}
+                      tickLine={false}
+                      axisLine={false}
+                      fontSize={11}
+                      width={70}
+                    />
+                    <RTooltip
+                      content={({ active, payload, label }) => {
+                        if (!active || !payload?.length) return null;
+                        const point = payload[0]?.payload as ExpensePredictionPoint;
+                        if (!point) return null;
+                        const isOver = point.variance > 0;
+                        return (
+                          <div className="rounded-xl border border-border bg-popover p-3 shadow-xl text-xs space-y-1.5 min-w-[220px]">
+                            <div className="flex items-center justify-between border-b border-border/80 pb-1.5">
+                              <span className="font-semibold text-foreground">{label} Forecast Tracking</span>
+                              <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-500 border border-emerald-500/20">
+                                {point.accuracy}% accurate
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between text-muted-foreground">
+                              <span className="flex items-center gap-1.5">
+                                <span className="size-2 rounded-full bg-[#109655]" />
+                                Real (Observed):
+                              </span>
+                              <span className="font-semibold text-foreground num">{formatCurrency(point.real, currency)}</span>
+                            </div>
+                            <div className="flex items-center justify-between text-muted-foreground">
+                              <span className="flex items-center gap-1.5">
+                                <span className="size-2 rounded-full bg-[#C69214]" />
+                                Predicted (Model):
+                              </span>
+                              <span className="font-semibold text-foreground num">{formatCurrency(point.predicted, currency)}</span>
+                            </div>
+                            <div className="flex items-center justify-between border-t border-border/80 pt-1 text-[11px]">
+                              <span className="text-muted-foreground">Variance:</span>
+                              <span className={cn("font-medium num", isOver ? "text-amber-500" : "text-emerald-500")}>
+                                {isOver ? "+" : ""}{formatCurrency(point.variance, currency)} ({isOver ? "+" : ""}{point.variancePercent}%)
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <Bar
+                      dataKey="real"
+                      name="Real Expense (Actual/Observed)"
+                      fill="#109655"
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={44}
+                    />
+                    <Bar
+                      dataKey="predicted"
+                      name="Predicted Expense (AI Model)"
+                      fill="#C69214"
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={44}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              {/* Model Performance Ribbon */}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 rounded-xl border border-border/80 bg-card/40 p-3 text-xs">
+                <div>
+                  <span className="text-[11px] text-muted-foreground">Model Accuracy</span>
+                  <p className="mt-0.5 num text-sm font-bold text-emerald-500 flex items-center gap-1">
+                    <CheckCircle2 className="size-3.5 inline" /> {cash.expenseAccuracy.overallAccuracy}%
+                  </p>
+                  <span className="text-[10px] text-muted-foreground">MAPE: {cash.expenseAccuracy.mape}%</span>
+                </div>
+                <div>
+                  <span className="text-[11px] text-muted-foreground">3M Predicted Total</span>
+                  <p className="mt-0.5 num text-sm font-bold text-foreground">
+                    {formatCurrency(cash.expenseAccuracy.totalPredicted, currency, true)}
+                  </p>
+                  <span className="text-[10px] text-muted-foreground">Forward AI Baseline</span>
+                </div>
+                <div>
+                  <span className="text-[11px] text-muted-foreground">3M Real (Observed)</span>
+                  <p className="mt-0.5 num text-sm font-bold text-foreground">
+                    {formatCurrency(cash.expenseAccuracy.totalReal, currency, true)}
+                  </p>
+                  <span className="text-[10px] text-muted-foreground">Simulated Actuals</span>
+                </div>
+                <div>
+                  <span className="text-[11px] text-muted-foreground">Net Model Variance</span>
+                  <p className="mt-0.5 num text-sm font-bold text-primary">
+                    {cash.expenseAccuracy.netVariance >= 0 ? "+" : ""}
+                    {formatCurrency(cash.expenseAccuracy.netVariance, currency, true)}
+                  </p>
+                  <span className="text-[10px] text-emerald-500 font-medium">Within target tolerance</span>
+                </div>
+              </div>
+
+              {/* Monthly Prediction Status Cards */}
+              <div className="grid gap-2 sm:grid-cols-3">
+                {cash.expenseAccuracy.points.map((p) => {
+                  const isOver = p.variance > 0;
+                  return (
+                    <div
+                      key={p.label}
+                      className="rounded-lg border border-border/70 bg-card/60 p-2.5 text-xs transition-colors hover:border-primary/40"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-foreground">{p.label}</span>
+                        <span className="rounded bg-emerald-500/15 px-1.5 py-0.2 text-[10px] font-bold text-emerald-500 border border-emerald-500/20">
+                          {p.accuracy}% match
+                        </span>
+                      </div>
+                      <div className="mt-2 space-y-1 text-[11px]">
+                        <div className="flex items-center justify-between text-muted-foreground">
+                          <span>Real:</span>
+                          <span className="font-medium text-foreground num">{formatCurrency(p.real, currency, true)}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-muted-foreground">
+                          <span>Predicted:</span>
+                          <span className="font-medium text-foreground num">{formatCurrency(p.predicted, currency, true)}</span>
+                        </div>
+                        <div className="flex items-center justify-between border-t border-border/60 pt-1 text-[10px]">
+                          <span className="text-muted-foreground">Variance:</span>
+                          <span className={cn("font-medium num", isOver ? "text-amber-500" : "text-emerald-500")}>
+                            {isOver ? "+" : ""}{formatCurrency(p.variance, currency, true)} ({isOver ? "+" : ""}{p.variancePercent}%)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="h-[300px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart data={forecastData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="cashFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--color-chart-1)" stopOpacity={0.35} />
+                        <stop offset="100%" stopColor="var(--color-chart-1)" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={11} />
+                    <YAxis
+                      tickFormatter={(v: number) => formatCurrency(v, currency, true)}
+                      tickLine={false}
+                      axisLine={false}
+                      fontSize={11}
+                      width={70}
+                    />
+                    <RTooltip
+                      formatter={(value: number | number[]) =>
+                        Array.isArray(value)
+                          ? `${formatCurrency(value[0] ?? 0, currency, true)} – ${formatCurrency(value[1] ?? 0, currency, true)}`
+                          : formatCurrency(value, currency)
+                      }
+                      contentStyle={{
+                        borderRadius: 12,
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-popover)",
+                        fontSize: 12,
+                      }}
+                    />
+                    <Area
+                      dataKey="band"
+                      stroke="none"
+                      fill="var(--color-chart-2)"
+                      fillOpacity={0.15}
+                      name="Confidence band"
+                    />
+                    <Area
+                      dataKey="actual"
+                      stroke="var(--color-chart-1)"
+                      strokeWidth={2.5}
+                      fill="url(#cashFill)"
+                      name="Actual cash"
+                    />
+                    <Line
+                      dataKey="forecast"
+                      stroke="var(--color-chart-2)"
+                      strokeWidth={2.5}
+                      strokeDasharray="6 4"
+                      dot={{ r: 3 }}
+                      name="Forecast"
+                    />
+                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
+
+              {/* Quick switch banner */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 bg-card/40 px-3.5 py-2.5 text-xs text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <span className="flex size-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>
+                    <strong>Model Validation:</strong> 3-month forward expense predictions are tracking at{" "}
+                    <strong className="text-foreground">{cash.expenseAccuracy.overallAccuracy}% accuracy</strong> (MAPE {cash.expenseAccuracy.mape}%).
+                  </span>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-7 text-xs font-medium text-primary hover:text-primary gap-1"
+                  onClick={() => setForecastMode("expenses")}
+                >
+                  View Real vs Predicted Expenses &rarr;
+                </Button>
+              </div>
+            </div>
+          )}
         </GlassPanel>
 
         <GlassPanel

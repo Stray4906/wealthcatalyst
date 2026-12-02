@@ -11,12 +11,12 @@ import type { Invoice } from "@/lib/types";
 export const Route = createFileRoute("/_authenticated/invoices")({
   head: () => ({
     meta: [
-      { title: "Invoices & receivables — CFO.ai" },
+      { title: "Invoices & receivables — Wealth Catalyst" },
       {
         name: "description",
         content: "Track outstanding invoices, aging buckets and AI-predicted payment delays.",
       },
-      { property: "og:title", content: "Invoices & receivables — CFO.ai" },
+      { property: "og:title", content: "Invoices & receivables — Wealth Catalyst" },
       { property: "og:description", content: "Know who will pay late before they do." },
     ],
   }),

@@ -12,16 +12,16 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/chat")({
   head: () => ({
     meta: [
-      { title: "Ask your AI CFO — CFO.ai" },
+      { title: "Financial Intelligence AI — Wealth Catalyst" },
       {
         name: "description",
         content:
-          "Chat with an AI CFO grounded in your live cash flow, expense, invoice and tax data.",
+          "Consult with Wealth Catalyst AI grounded in your enterprise cash flow, expense anomalies, invoice risk and balance sheet models.",
       },
-      { property: "og:title", content: "Ask your AI CFO — CFO.ai" },
+      { property: "og:title", content: "Financial Intelligence AI — Wealth Catalyst" },
       {
         property: "og:description",
-        content: "Conversational financial analysis grounded in your own books.",
+        content: "Conversational institutional financial analysis grounded in your live ledger.",
       },
     ],
   }),
@@ -152,13 +152,15 @@ function ChatPage() {
       <div ref={scrollRef} className="surface flex-1 space-y-4 overflow-y-auto p-5">
         {messages.length === 0 && (
           <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
-            <span className="grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-[var(--shadow-glow)]">
-              <Sparkles className="size-5" />
-            </span>
+            <div className="relative grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 p-[1px] shadow-[0_0_24px_rgba(212,175,55,0.3)]">
+              <div className="flex h-full w-full items-center justify-center rounded-[15px] bg-zinc-950">
+                <Sparkles className="size-5 text-amber-400" />
+              </div>
+            </div>
             <div>
-              <h2 className="text-lg font-semibold">Your CFO is on duty</h2>
+              <h2 className="text-lg font-bold tracking-tight text-foreground">Wealth Catalyst AI Intelligence</h2>
               <p className="mt-1 max-w-md text-sm text-muted-foreground">
-                Ask anything about cash, spend, receivables, tax or growth.
+                Inquire about liquidity runways, anomaly surveillance, invoice risk or high-conviction moves.
               </p>
             </div>
             <div className="grid w-full max-w-xl gap-2 sm:grid-cols-2">
@@ -166,7 +168,7 @@ function ChatPage() {
                 <button
                   key={prompt}
                   onClick={() => void send(prompt)}
-                  className="rounded-xl border border-border bg-card p-3 text-left text-sm transition-colors hover:border-primary/50 hover:bg-accent"
+                  className="rounded-xl border border-border/80 bg-card/60 p-3 text-left text-xs font-medium transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-foreground"
                 >
                   {prompt}
                 </button>
@@ -181,16 +183,16 @@ function ChatPage() {
             className={cn("flex gap-3", message.role === "user" ? "justify-end" : "justify-start")}
           >
             {message.role === "assistant" && (
-              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
+              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 border border-primary/30 text-amber-400 shadow-[0_0_12px_rgba(212,175,55,0.15)]">
                 <Sparkles className="size-4" />
               </span>
             )}
             <div
               className={cn(
-                "max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed",
+                "max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed border transition-colors",
                 message.role === "user"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-foreground",
+                  ? "bg-gradient-to-b from-amber-400 to-amber-500 text-zinc-950 border-amber-300 font-medium shadow-sm"
+                  : "bg-card border-border/80 text-foreground shadow-sm",
               )}
             >
               {message.role === "assistant" ? (
@@ -199,11 +201,11 @@ function ChatPage() {
                     <ReactMarkdown>{message.content}</ReactMarkdown>
                   </div>
                 ) : (
-                  <span className="flex gap-1">
+                  <span className="flex gap-1.5 py-1">
                     {[0, 1, 2].map((i) => (
                       <span
                         key={i}
-                        className="size-1.5 animate-bounce rounded-full bg-muted-foreground"
+                        className="size-1.5 animate-bounce rounded-full bg-amber-400"
                         style={{ animationDelay: `${i * 120}ms` }}
                       />
                     ))}
@@ -234,11 +236,11 @@ function ChatPage() {
               void send(input);
             }
           }}
-          placeholder="Ask about runway, margins, overdue invoices, GST…"
-          className="min-h-[52px] flex-1 resize-none"
+          placeholder="Inquire on runway forecasts, expense drift, invoice defaults, tax optimization…"
+          className="min-h-[52px] flex-1 resize-none border-border/80 bg-card/60 backdrop-blur-sm focus-visible:ring-primary"
         />
-        <Button type="submit" size="lg" className="gap-2" disabled={streaming || !input.trim()}>
-          <Send className="size-4" /> Send
+        <Button type="submit" size="lg" className="gap-2 font-semibold" disabled={streaming || !input.trim()}>
+          <Send className="size-4" /> Consult AI
         </Button>
       </form>
     </div>

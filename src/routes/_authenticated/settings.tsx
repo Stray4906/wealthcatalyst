@@ -21,12 +21,12 @@ import { useQueryClient } from "@tanstack/react-query";
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "Business profile — CFO.ai" },
+      { title: "Business profile — Wealth Catalyst" },
       {
         name: "description",
         content: "Set your business name, industry, GSTIN and reporting currency for accurate AI analysis.",
       },
-      { property: "og:title", content: "Business profile — CFO.ai" },
+      { property: "og:title", content: "Business profile — Wealth Catalyst" },
       { property: "og:description", content: "Tune how your AI CFO reports on your business." },
     ],
   }),

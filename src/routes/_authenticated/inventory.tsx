@@ -9,12 +9,12 @@ import type { InventoryItem } from "@/lib/types";
 export const Route = createFileRoute("/_authenticated/inventory")({
   head: () => ({
     meta: [
-      { title: "Inventory — CFO.ai" },
+      { title: "Inventory — Wealth Catalyst" },
       {
         name: "description",
         content: "Track stock value, margins and reorder levels so working capital stays healthy.",
       },
-      { property: "og:title", content: "Inventory — CFO.ai" },
+      { property: "og:title", content: "Inventory — Wealth Catalyst" },
       { property: "og:description", content: "Stock value and reorder alerts for working capital." },
     ],
   }),

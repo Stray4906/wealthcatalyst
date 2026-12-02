@@ -14,12 +14,12 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/notifications")({
   head: () => ({
     meta: [
-      { title: "Alerts — CFO.ai" },
+      { title: "Alerts — Wealth Catalyst" },
       {
         name: "description",
         content: "Proactive financial alerts raised by your AI CFO agents, from cash risk to overdue invoices.",
       },
-      { property: "og:title", content: "Alerts — CFO.ai" },
+      { property: "og:title", content: "Alerts — Wealth Catalyst" },
       { property: "og:description", content: "Never miss a financial risk signal again." },
     ],
   }),

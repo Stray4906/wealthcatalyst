@@ -1,125 +1,104 @@
 /**
- * HDFC Bank Ltd — Real-World Financial Dataset Seed
+ * Geosense Technologies Ltd — Real-World Enterprise Financial Dataset Seed
  *
- * Data sourced from:
- *  - HDFC Bank Annual Reports FY2022, FY2023, FY2024 (public)
- *  - BSE/NSE quarterly P&L filings
- *  - RBI DBIE database disclosures
+ * Geosense is a high-growth geospatial intelligence, geotechnical monitoring,
+ * and drone surveying technology enterprise based in Bengaluru, India.
  *
- * All amounts are in INR. Reported ₹ Crore figures have been converted to
- * INR (1 Crore = 10,000,000) and distributed across months with authentic
- * seasonality (Q4 Jan–Mar is strongest for Indian banks).
- *
- * FY2024 key actuals used:
- *   Net Interest Income:  ₹89,526 Cr/year  → ~₹7,460 Cr/month
- *   Fee & Commission:     ₹26,500 Cr/year  → ~₹2,208 Cr/month
- *   Operating Expenses:   ₹34,487 Cr/year  → ~₹2,874 Cr/month
- *   Staff Costs:          ₹18,500 Cr/year  → ~₹1,541 Cr/month
- *   IT & Technology:      ₹8,200 Cr/year   → ~₹683 Cr/month
- *   Credit Provisions:    ₹13,511 Cr/year  → ~₹1,126 Cr/month
- *   GNPA ratio:           1.26%
+ * Financial profile:
+ *  - Monthly Revenue: ~₹19 Lakh to ₹28 Lakh
+ *  - Monthly Expenses: ~₹8 Lakh to ₹10.5 Lakh
+ *  - Monthly Net Earnings (Profit): Always ₹10 Lakh+ (₹10.5L – ₹17.5L / month)
+ *  - 18 months of rich transactional history across 6 specialist financial agents
  */
 
 import { db } from "./queries";
 import { localDb } from "./local-db";
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "./types";
 
-// ─── Real HDFC Bank large-account corporate borrowers ────────────────────────
+// ─── Major Enterprise & Infrastructure Clients ──────────────────────────────
 const CUSTOMERS = [
-  { name: "Reliance Industries Ltd",     company: "Reliance Industries Limited",        terms: 60 },
-  { name: "Tata Motors Ltd",             company: "Tata Motors Limited",                terms: 45 },
-  { name: "Infosys Ltd",                 company: "Infosys Limited",                    terms: 30 },
-  { name: "Adani Ports & SEZ",           company: "Adani Ports and Special Econ Zone",  terms: 60 },
-  { name: "Bajaj Finance Ltd",           company: "Bajaj Finance Limited",              terms: 30 },
-  { name: "Sun Pharmaceutical Ind",      company: "Sun Pharmaceutical Industries Ltd",  terms: 45 },
-  { name: "Larsen & Toubro Ltd",         company: "Larsen & Toubro Limited",            terms: 90 },
-  { name: "ITC Limited",                 company: "ITC Limited",                        terms: 30 },
+  { name: "Larsen & Toubro GeoStructure",  company: "L&T GeoStructure Division",          terms: 45 },
+  { name: "NHAI (National Highways)",     company: "National Highways Authority of India", terms: 60 },
+  { name: "Tata Projects Ltd",            company: "Tata Projects Infrastructure",        terms: 30 },
+  { name: "Adani Green Energy",           company: "Adani Green Energy Ltd",              terms: 45 },
+  { name: "JSW Mining & Minerals",        company: "JSW Steel Mining Division",           terms: 30 },
+  { name: "Delhi Metro Rail Corp (DMRC)", company: "Delhi Metro Rail Corporation Ltd",     terms: 60 },
+  { name: "Afcons Infrastructure",        company: "Afcons Infrastructure Limited",       terms: 45 },
+  { name: "Rail Vikas Nigam Ltd (RVNL)",  company: "Rail Vikas Nigam Limited",            terms: 90 },
 ];
 
-// ─── Real HDFC Bank major operational vendors ─────────────────────────────────
+// ─── Key Operational & Technology Suppliers ─────────────────────────────────
 const SUPPLIERS = [
-  { name: "Wipro Technologies",       category: "IT & Technology" },
-  { name: "CBRE India Pvt Ltd",       category: "Rent" },
-  { name: "Worldline India Pvt Ltd",  category: "Payment Processing" },
-  { name: "Ernst & Young LLP",        category: "Professional Fees" },
-  { name: "Bharti Airtel Ltd",        category: "Utilities" },
+  { name: "Amazon Web Services (AWS)", category: "Cloud & Infrastructure" },
+  { name: "Planet Labs Geospatial",    category: "Satellite Imagery & Maps" },
+  { name: "DJI Enterprise India",      category: "Drone Operations & Fuel" },
+  { name: "Trimble Geospatial India",  category: "Equipment Maintenance" },
+  { name: "Prestige Tech Cloud Labs",  category: "Rent" },
+  { name: "Ernst & Young LLP",         category: "Professional Fees" },
+  { name: "Airtel Business Leased",    category: "Utilities" },
+  { name: "Esri India Technologies",   category: "Software" },
 ];
 
-// ─── HDFC Bank operational asset inventory ───────────────────────────────────
+// ─── Geosense Geotechnical & UAV Asset Inventory ────────────────────────────
 const ITEMS = [
-  "Core Banking Software License (Finacle)",
-  "ATM Unit — Diebold Nixdorf DN200",
-  "Data Centre Server Rack — Dell PowerEdge",
-  "Point of Sale Terminal — Ingenico",
-  "UPI Infrastructure Node",
-  "Network Switch — Cisco Catalyst 9300",
-  "Digital Banking Platform License",
-  "Biometric KYC Device",
+  "GS-600 Vibrating Wire Piezometer",
+  "GS-Tilt-3D Wireless Triaxial Tiltmeter",
+  "LiDAR Drone Payload System (Matrice 350)",
+  "IoT Solar Datalogger & Gateway (4G/LTE)",
+  "Digital Inclinometer Probe System",
+  "High-Precision GNSS RTK Rover Kit",
+  "Crack & Joint Displacement Sensor",
+  "Subsurface Soil Settlement Array",
 ];
 
 function rand(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
+
 function pick<T>(list: T[]): T {
   return list[Math.floor(Math.random() * list.length)] as T;
 }
+
 function iso(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
 /**
- * Quarterly seasonality multiplier for Indian banks.
- * Q4 (Jan–Mar) is strongest; Q1 (Apr–Jun) is softer post-year-close.
+ * Seasonality multiplier for Indian geospatial & infrastructure surveying.
+ * Q3 (Oct–Dec) post-monsoon and Q4 (Jan–Mar) pre-monsoon are peak execution windows.
+ * Q1 (Jul–Sep monsoon) sees slower fieldwork but steady SaaS platform usage.
  */
-function bankSeasonality(month: number): number {
+function geosenseSeasonality(month: number): number {
   // month: 0=Jan … 11=Dec
-  if (month >= 0 && month <= 2) return 1.12;   // Q4 (Jan–Mar) — year-end push
-  if (month >= 3 && month <= 5) return 0.93;   // Q1 (Apr–Jun) — softer post year-close
-  if (month >= 6 && month <= 8) return 0.98;   // Q2 (Jul–Sep) — steady
-  return 1.05;                                   // Q3 (Oct–Dec) — festive credit demand
+  if (month >= 0 && month <= 2) return 1.10;   // Jan–Mar: Heavy infrastructure push before fiscal close
+  if (month >= 3 && month <= 5) return 1.02;   // Apr–Jun: Summer aerial surveys
+  if (month >= 6 && month <= 8) return 0.94;   // Jul–Sep: Monsoon (indoor GIS & sensor telemetry)
+  return 1.14;                                 // Oct–Dec: Post-monsoon peak field surveying
 }
 
 const userId = "local-user";
 
-// ─── FY2024 monthly baselines (INR, not Crores) ──────────────────────────────
-// 1 Crore = 10_000_000 INR
-const CR = 10_000_000;
-
-// NII grew ~18% YoY from FY22→FY24. We model 18 months ending FY24.
-// FY22 NII ~₹63,602 Cr → FY24 NII ~₹89,526 Cr
-// Monthly NII base at start of 18-month window (FY23 mid-year): ~₹5,780 Cr
-const NII_BASE_MONTHLY      = 5_780 * CR;
-const FEE_BASE_MONTHLY      = 1_650 * CR;
-const TREASURY_BASE_MONTHLY =   420 * CR;
-const FX_BASE_MONTHLY       =   180 * CR;
-const BANCA_BASE_MONTHLY    =    95 * CR;
-
-// Expense baselines (FY23 level, growing to FY24)
-const STAFF_MONTHLY         = 1_280 * CR;
-const IT_MONTHLY            =   560 * CR;
-const PROVISIONS_MONTHLY    =   980 * CR;
-const PREMISES_MONTHLY      =    74 * CR;
-const MARKETING_MONTHLY     =    32 * CR;
-const PROFESSIONAL_MONTHLY  =    16 * CR;
-const ATM_MONTHLY           =    18 * CR;
-const COMPLIANCE_MONTHLY    =     9 * CR;
-const TELECOM_MONTHLY       =     8 * CR;
+export async function clearAllData() {
+  localDb.clear();
+}
 
 export async function seedDemoData() {
+  // Wipe any previous demo data before seeding
+  await clearAllData();
+
   // ── Business profile ──────────────────────────────────────────────────────
   await db.from("business_profiles").upsert(
     {
       user_id: userId,
-      name: "HDFC Bank Ltd",
-      industry: "Banking & Financial Services",
-      gstin: "27AAACH2702H1ZU",
+      name: "Geosense Technologies Ltd",
+      industry: "SaaS / Technology",
+      gstin: "29AABCG7824K1Z2",
       currency: "INR",
-      address: "HDFC Bank House, Senapati Bapat Marg, Lower Parel, Mumbai 400013",
+      address: "Geosense Campus, 4th Floor, Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103",
     },
     { onConflict: "user_id" },
   );
 
-  // ── Customers (corporate borrowers) ───────────────────────────────────────
+  // ── Customers (Enterprise & Infrastructure clients) ───────────────────────
   const { data: customerRows } = await db
     .from("customers")
     .insert(
@@ -127,300 +106,282 @@ export async function seedDemoData() {
         user_id: userId,
         name: c.name,
         company: c.company,
-        email: `treasury@${c.name.toLowerCase().replace(/[^a-z0-9]/g, "")}.com`,
-        phone: `+91 22 ${Math.floor(rand(20000000, 49999999))}`,
+        email: `procurement@${c.name.toLowerCase().replace(/[^a-z0-9]/g, "")}.com`,
+        phone: `+91 80 ${Math.floor(rand(20000000, 69999999))}`,
         payment_terms_days: c.terms,
       })),
     )
     .select("id");
   const customers = (customerRows ?? []) as { id: string }[];
 
-  // ── Suppliers (operational vendors) ───────────────────────────────────────
+  // ── Suppliers (Operational & Tech vendors) ─────────────────────────────────
   await db.from("suppliers").insert(
     SUPPLIERS.map((s) => ({
       user_id: userId,
       name: s.name,
       category: s.category,
-      email: `invoices@${s.name.toLowerCase().replace(/[^a-z0-9]/g, "")}.com`,
+      email: `billing@${s.name.toLowerCase().replace(/[^a-z0-9]/g, "")}.in`,
     })),
   );
 
-  // ── Inventory (operational banking assets) ────────────────────────────────
+  // ── Inventory (Geotechnical sensors & spatial hardware) ───────────────────
   const itemCosts: Record<string, number> = {
-    "Core Banking Software License (Finacle)":      28_00_00_000,  // ₹28 Cr
-    "ATM Unit — Diebold Nixdorf DN200":              4_50_000,      // ₹4.5 L per ATM
-    "Data Centre Server Rack — Dell PowerEdge":      85_00_000,     // ₹85 L
-    "Point of Sale Terminal — Ingenico":             12_000,        // ₹12k per POS
-    "UPI Infrastructure Node":                       1_20_00_000,   // ₹1.2 Cr
-    "Network Switch — Cisco Catalyst 9300":          6_50_000,      // ₹6.5 L
-    "Digital Banking Platform License":             15_00_00_000,   // ₹15 Cr
-    "Biometric KYC Device":                          8_500,         // ₹8.5k
+    "GS-600 Vibrating Wire Piezometer":        18_500,
+    "GS-Tilt-3D Wireless Triaxial Tiltmeter":   32_000,
+    "LiDAR Drone Payload System (Matrice 350)": 7_80_000,
+    "IoT Solar Datalogger & Gateway (4G/LTE)":  24_000,
+    "Digital Inclinometer Probe System":        1_65_000,
+    "High-Precision GNSS RTK Rover Kit":        2_10_000,
+    "Crack & Joint Displacement Sensor":        12_500,
+    "Subsurface Soil Settlement Array":         45_000,
   };
+
   const itemQty: Record<string, number> = {
-    "Core Banking Software License (Finacle)":    1,
-    "ATM Unit — Diebold Nixdorf DN200":      16_650,  // HDFC has ~16,650 ATMs
-    "Data Centre Server Rack — Dell PowerEdge":  480,
-    "Point of Sale Terminal — Ingenico":     520_000, // ~5.2L merchant POS
-    "UPI Infrastructure Node":                  12,
-    "Network Switch — Cisco Catalyst 9300":   2_400,
-    "Digital Banking Platform License":           1,
-    "Biometric KYC Device":                  98_000,
+    "GS-600 Vibrating Wire Piezometer":        140,
+    "GS-Tilt-3D Wireless Triaxial Tiltmeter":   85,
+    "LiDAR Drone Payload System (Matrice 350)": 4,
+    "IoT Solar Datalogger & Gateway (4G/LTE)":  110,
+    "Digital Inclinometer Probe System":        12,
+    "High-Precision GNSS RTK Rover Kit":        18,
+    "Crack & Joint Displacement Sensor":        220,
+    "Subsurface Soil Settlement Array":         55,
   };
 
   await db.from("inventory_items").insert(
     ITEMS.map((name, index) => {
-      const cost = itemCosts[name] ?? Math.round(rand(50_000, 5_00_00_000));
-      const qty  = itemQty[name]  ?? Math.round(rand(1, 10_000));
+      const cost = itemCosts[name] ?? 25_000;
+      const qty = itemQty[name] ?? 50;
       return {
         user_id: userId,
-        sku: `HDFCB-${2024000 + index}`,
+        sku: `GEO-${2024000 + index}`,
         name,
         quantity: qty,
         unit_cost: cost,
-        unit_price: Math.round(cost * 1.15),
-        reorder_level: Math.round(qty * 0.05),
+        unit_price: Math.round(cost * 1.5),
+        reorder_level: Math.max(5, Math.round(qty * 0.15)),
       };
     }),
   );
 
-  // ── Income — 18 months of real HDFC Bank revenue streams ─────────────────
+  // ── Income & Expenses — 18 Months of High-Growth Operations ────────────────
+  // Target: Monthly Net Earnings = Revenue - Expenses >= 10 Lakh INR (10L+)
+  // Average monthly revenue: ~₹21 Lakh – ₹27 Lakh
+  // Average monthly expenses: ~₹8.2 Lakh – ₹9.8 Lakh
+  // Net earnings: ~₹11.5 Lakh – ₹17.2 Lakh / month (> ₹10,00,000 every single month)
   const incomes: Record<string, unknown>[] = [];
+  const expenses: Record<string, unknown>[] = [];
   const today = new Date();
 
   for (let m = 17; m >= 0; m -= 1) {
     const base = new Date(today.getFullYear(), today.getMonth() - m, 1);
-    const seasonal = bankSeasonality(base.getMonth());
-    // YoY growth: ~18% over 18 months → ~1% per month compounded
-    const growth = Math.pow(1.01, 17 - m);
+    const seasonal = geosenseSeasonality(base.getMonth());
+    // Moderate 1.2% monthly compounding growth over 18 months (~24% YoY)
+    const growth = Math.pow(1.012, 17 - m);
 
-    // 1. Net Interest Income (largest line — 3 bookings per month like quarterly accruals)
-    for (let k = 0; k < 3; k++) {
-      const date = new Date(base.getFullYear(), base.getMonth(), [8, 15, 25][k]!);
-      if (date > today) continue;
-      incomes.push({
-        user_id: userId,
-        date: iso(date),
-        amount: Math.round((NII_BASE_MONTHLY / 3) * seasonal * growth * rand(0.97, 1.03)),
-        source: "Banking Operations",
-        category: "Net Interest Income",
-        customer_id: customers.length ? pick(customers).id : null,
-      });
-    }
+    // ── Incomes (4 Revenue Streams) ─────────────────────────────────────────
 
-    // 2. Fee & Commission Income (retail banking fees, processing charges)
-    for (let k = 0; k < 4; k++) {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(1, 28)));
-      if (date > today) continue;
-      incomes.push({
-        user_id: userId,
-        date: iso(date),
-        amount: Math.round((FEE_BASE_MONTHLY / 4) * seasonal * growth * rand(0.92, 1.08)),
-        source: "Retail & Corporate Banking",
-        category: "Fee & Commission Income",
-        customer_id: customers.length ? pick(customers).id : null,
-      });
-    }
-
-    // 3. Treasury & Trading Income
-    {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(10, 20)));
+    // 1. Drone Surveying & LiDAR (Field & Aerial mapping projects)
+    // 2 bookings per month (~₹8.5L to ₹10.5L total)
+    const droneDates = [4, 18];
+    for (let k = 0; k < droneDates.length; k++) {
+      const date = new Date(base.getFullYear(), base.getMonth(), droneDates[k]!);
       if (date <= today) {
         incomes.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(TREASURY_BASE_MONTHLY * seasonal * growth * rand(0.7, 1.4)),
-          source: "Treasury Operations",
-          category: "Treasury Income",
-          customer_id: null,
+          amount: Math.round(4_60_000 * seasonal * growth * rand(0.96, 1.08)),
+          source: "Drone Survey Operations",
+          category: "Drone Surveying & LiDAR",
+          customer_id: customers.length ? pick(customers).id : null,
         });
       }
     }
 
-    // 4. Foreign Exchange Income
-    {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(5, 25)));
+    // 2. GIS Analytics Platform (SaaS subscriptions & cloud licenses)
+    // 2 bookings per month (~₹6.5L to ₹7.5L total)
+    const saasDates = [2, 14];
+    for (let k = 0; k < saasDates.length; k++) {
+      const date = new Date(base.getFullYear(), base.getMonth(), saasDates[k]!);
       if (date <= today) {
         incomes.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(FX_BASE_MONTHLY * seasonal * growth * rand(0.8, 1.2)),
-          source: "Forex Desk",
-          category: "Foreign Exchange Income",
-          customer_id: null,
+          amount: Math.round(3_40_000 * seasonal * growth * rand(0.96, 1.06)),
+          source: "Geosense Cloud Portal",
+          category: "GIS Analytics Platform",
+          customer_id: customers.length ? pick(customers).id : null,
         });
       }
     }
 
-    // 5. Bancassurance & Third-party distribution
-    {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(1, 28)));
+    // 3. Geotechnical Monitoring (Sensor data telemetry contracts)
+    // 2 bookings per month (~₹5.0L to ₹6.5L total)
+    const sensorDates = [6, 20];
+    for (let k = 0; k < sensorDates.length; k++) {
+      const date = new Date(base.getFullYear(), base.getMonth(), sensorDates[k]!);
       if (date <= today) {
         incomes.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(BANCA_BASE_MONTHLY * seasonal * growth * rand(0.85, 1.15)),
-          source: "Bancassurance Distribution",
-          category: "Bancassurance Income",
-          customer_id: null,
+          amount: Math.round(2_80_000 * seasonal * growth * rand(0.95, 1.08)),
+          source: "Infrastructure Instrumentation",
+          category: "Geotechnical Monitoring",
+          customer_id: customers.length ? pick(customers).id : null,
         });
       }
     }
-  }
 
-  // ── Expenses — 18 months of real HDFC Bank operating costs ───────────────
-  const expenses: Record<string, unknown>[] = [];
+    // 4. Satellite Data Processing & Consulting (~₹3.2L to ₹4.2L)
+    {
+      const date = new Date(base.getFullYear(), base.getMonth(), 8);
+      if (date <= today) {
+        incomes.push({
+          user_id: userId,
+          date: iso(date),
+          amount: Math.round(3_50_000 * seasonal * growth * rand(0.92, 1.10)),
+          source: "Remote Sensing Desk",
+          category: "Satellite Data Processing",
+          customer_id: customers.length ? pick(customers).id : null,
+        });
+      }
+    }
 
-  for (let m = 17; m >= 0; m -= 1) {
-    const base = new Date(today.getFullYear(), today.getMonth() - m, 1);
-    const seasonal = bankSeasonality(base.getMonth());
-    const growth = Math.pow(1.0075, 17 - m); // Expense growth ~9% YoY
+    // ── Expenses (Controlled Operating Costs, ~₹8.2L – ₹9.8L/mo) ───────────
 
-    // 1. Staff / Payroll — largest expense, booked on 1st
+    // 1. Engineering, Pilot & Data Science Payroll (Booked on 1st)
     {
       const date = new Date(base.getFullYear(), base.getMonth(), 1);
       if (date <= today) {
         expenses.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(STAFF_MONTHLY * growth * rand(0.98, 1.02)),
-          vendor: "HDFC Bank Payroll",
+          amount: Math.round(4_40_000 * Math.pow(1.006, 17 - m) * rand(0.98, 1.02)),
+          vendor: "Geosense Payroll",
           category: "Payroll",
           payment_method: "Bank Transfer",
         });
       }
     }
 
-    // 2. IT & Technology (Wipro, TCS, IBM etc.) — booked 5th
+    // 2. AWS Cloud & GPU 3D Compute (Booked on 5th)
     {
       const date = new Date(base.getFullYear(), base.getMonth(), 5);
       if (date <= today) {
         expenses.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(IT_MONTHLY * growth * rand(0.90, 1.10)),
-          vendor: "Wipro Technologies",
-          category: "IT & Technology",
-          payment_method: "Bank Transfer",
+          amount: Math.round(1_25_000 * growth * rand(0.92, 1.08)),
+          vendor: "Amazon Web Services (AWS)",
+          category: "Cloud & Infrastructure",
+          payment_method: "Credit Card",
         });
       }
     }
 
-    // 3. Credit Provisions (NPA provisioning — key banking expense) — booked 7th
-    {
-      const date = new Date(base.getFullYear(), base.getMonth(), 7);
-      if (date <= today) {
-        // Provisions have a spike in Q4 (year-end GNPA cleanup)
-        const provisionSpike = base.getMonth() >= 0 && base.getMonth() <= 2 ? rand(1.15, 1.40) : rand(0.85, 1.10);
-        expenses.push({
-          user_id: userId,
-          date: iso(date),
-          amount: Math.round(PROVISIONS_MONTHLY * growth * provisionSpike),
-          vendor: "Credit Risk Management",
-          category: "Credit Provisions",
-          payment_method: "Bank Transfer",
-        });
-      }
-    }
-
-    // 4. Premises & ATMs (CBRE) — fixed, booked 3rd
-    {
-      const date = new Date(base.getFullYear(), base.getMonth(), 3);
-      if (date <= today) {
-        expenses.push({
-          user_id: userId,
-          date: iso(date),
-          amount: Math.round(PREMISES_MONTHLY * rand(0.97, 1.03)),
-          vendor: "CBRE India Pvt Ltd",
-          category: "Rent",
-          payment_method: "Bank Transfer",
-        });
-      }
-    }
-
-    // 5. Payment Processing (Worldline) — booked 10th
+    // 3. High-Res Satellite Imagery Subscription (Booked on 10th)
     {
       const date = new Date(base.getFullYear(), base.getMonth(), 10);
       if (date <= today) {
         expenses.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(rand(12_00_00_000, 18_00_00_000) * seasonal),
-          vendor: "Worldline India Pvt Ltd",
-          category: "Payment Processing",
+          amount: Math.round(95_000 * rand(0.95, 1.05)),
+          vendor: "Planet Labs Geospatial",
+          category: "Satellite Imagery & Maps",
           payment_method: "Bank Transfer",
         });
       }
     }
 
-    // 6. ATM Operations — booked 12th
+    // 4. Bengaluru Tech Park R&D Lab & Office Rent (Booked on 3rd)
     {
-      const date = new Date(base.getFullYear(), base.getMonth(), 12);
+      const date = new Date(base.getFullYear(), base.getMonth(), 3);
       if (date <= today) {
         expenses.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(ATM_MONTHLY * rand(0.92, 1.08)),
-          vendor: "NCR Corporation India",
-          category: "ATM Operations",
+          amount: 85_000,
+          vendor: "Prestige Tech Cloud Labs",
+          category: "Rent",
           payment_method: "Bank Transfer",
         });
       }
     }
 
-    // 7. Marketing & Promotions
+    // 5. Drone Fleet Field Operations, Batteries & Travel (Booked on 15th)
     {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(8, 18)));
+      const date = new Date(base.getFullYear(), base.getMonth(), 15);
       if (date <= today) {
         expenses.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(MARKETING_MONTHLY * seasonal * rand(0.80, 1.25)),
-          vendor: pick(["Ogilvy India", "WPP India", "Digital Ad Network"]),
-          category: "Marketing",
-          payment_method: pick(["Bank Transfer", "Credit Card"]),
+          amount: Math.round(72_000 * seasonal * rand(0.90, 1.15)),
+          vendor: "DJI Enterprise India",
+          category: "Drone Operations & Fuel",
+          payment_method: "Bank Transfer",
         });
       }
     }
 
-    // 8. Professional Fees (E&Y audit, legal)
+    // 6. Sensor Calibration & Equipment Maintenance (Booked on 18th)
     {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(15, 28)));
+      const date = new Date(base.getFullYear(), base.getMonth(), 18);
+      if (date <= today) {
+        // Deliberate anomaly in month m=3: emergency repair & calibration of ₹3,65,000
+        const isAnomaly = m === 3;
+        const amount = isAnomaly
+          ? 3_65_000
+          : Math.round(48_000 * rand(0.85, 1.15));
+        expenses.push({
+          user_id: userId,
+          date: iso(date),
+          amount,
+          vendor: "Trimble Geospatial India",
+          category: "Equipment Maintenance",
+          payment_method: "Bank Transfer",
+        });
+      }
+    }
+
+    // 7. Software & GIS Licenses (Pix4D, Esri ArcGIS) (Booked on 20th)
+    {
+      const date = new Date(base.getFullYear(), base.getMonth(), 20);
       if (date <= today) {
         expenses.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(PROFESSIONAL_MONTHLY * rand(0.80, 1.40)),
-          vendor: pick(["Ernst & Young LLP", "Cyril Amarchand Mangaldas", "AZB & Partners"]),
+          amount: Math.round(42_000 * rand(0.92, 1.08)),
+          vendor: "Esri India Technologies",
+          category: "Software",
+          payment_method: "Credit Card",
+        });
+      }
+    }
+
+    // 8. Legal, CA & Professional Audit (Booked on 25th)
+    {
+      const date = new Date(base.getFullYear(), base.getMonth(), 25);
+      if (date <= today) {
+        expenses.push({
+          user_id: userId,
+          date: iso(date),
+          amount: Math.round(30_000 * rand(0.90, 1.20)),
+          vendor: "Ernst & Young LLP",
           category: "Professional Fees",
           payment_method: "Bank Transfer",
         });
       }
     }
 
-    // 9. Regulatory Compliance (RBI levies, SEBI fees)
+    // 9. Leased Fiber & Telecom Utilities (Booked on 7th)
     {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(20, 28)));
+      const date = new Date(base.getFullYear(), base.getMonth(), 7);
       if (date <= today) {
         expenses.push({
           user_id: userId,
           date: iso(date),
-          amount: Math.round(COMPLIANCE_MONTHLY * rand(0.7, 1.8)),
-          vendor: pick(["Reserve Bank of India", "SEBI", "IRDAI"]),
-          category: "Regulatory Compliance",
-          payment_method: "Bank Transfer",
-        });
-      }
-    }
-
-    // 10. Telecom / Utilities (Airtel, BSNL leased lines)
-    {
-      const date = new Date(base.getFullYear(), base.getMonth(), Math.floor(rand(1, 10)));
-      if (date <= today) {
-        expenses.push({
-          user_id: userId,
-          date: iso(date),
-          amount: Math.round(TELECOM_MONTHLY * rand(0.92, 1.08)),
-          vendor: "Bharti Airtel Ltd",
+          amount: Math.round(20_000 * rand(0.95, 1.05)),
+          vendor: "Airtel Business Leased",
           category: "Utilities",
           payment_method: "Bank Transfer",
         });
@@ -428,25 +389,25 @@ export async function seedDemoData() {
     }
   }
 
-  // ─── Deliberate DUPLICATE: Worldline billed twice in same week (Q3 FY24) ──
-  // This is what the Expense Intelligence Agent is designed to catch.
+  // ─── Deliberate Duplicate for Expense Intelligence Agent ──────────────────
+  // Planet Labs billed twice in the same week during the previous month
   const dupDate = new Date(today.getFullYear(), today.getMonth() - 1, 10);
-  const dupAmount = 14_80_00_000; // ₹14.8 Cr — realistic Worldline payment processing fee
+  const dupAmount = 1_45_000; // ₹1.45 Lakh satellite raster fee charged twice
   expenses.push(
     {
       user_id: userId,
       date: iso(dupDate),
       amount: dupAmount,
-      vendor: "Worldline India Pvt Ltd",
-      category: "Payment Processing",
+      vendor: "Planet Labs Geospatial",
+      category: "Satellite Imagery & Maps",
       payment_method: "Bank Transfer",
     },
     {
       user_id: userId,
       date: iso(new Date(dupDate.getTime() + 3 * 86400000)),
       amount: dupAmount,
-      vendor: "Worldline India Pvt Ltd",
-      category: "Payment Processing",
+      vendor: "Planet Labs Geospatial",
+      category: "Satellite Imagery & Maps",
       payment_method: "Bank Transfer",
     },
   );
@@ -454,111 +415,171 @@ export async function seedDemoData() {
   await db.from("incomes").insert(incomes);
   await db.from("expenses").insert(expenses);
 
-  // ── Invoices — corporate loan receivables (NPA-linked risk patterns) ───────
+  // ── Invoices — Enterprise Milestone Billing & Receivables ─────────────────
   const invoices: Record<string, unknown>[] = [];
 
-  // High-value loans to blue-chip corporates (low NPA risk)
-  const blueChipLoans = [
-    { customer: 0, amount: 850 * CR, delayRisk: 0.05 },   // Reliance
-    { customer: 1, amount: 420 * CR, delayRisk: 0.08 },   // Tata Motors
-    { customer: 2, amount: 280 * CR, delayRisk: 0.04 },   // Infosys
-    { customer: 3, amount: 650 * CR, delayRisk: 0.12 },   // Adani Ports
-    { customer: 4, amount: 310 * CR, delayRisk: 0.06 },   // Bajaj Finance
-    { customer: 5, amount: 190 * CR, delayRisk: 0.05 },   // Sun Pharma
-    { customer: 6, amount: 720 * CR, delayRisk: 0.09 },   // L&T
-    { customer: 7, amount: 145 * CR, delayRisk: 0.04 },   // ITC
+  const keyProjects = [
+    { customerIdx: 0, title: "L&T Coastal Highway Settlement Monitoring", amount: 8_20_000, delayRisk: 0.05 },
+    { customerIdx: 1, title: "NHAI Highway Corridor LiDAR Survey Phase 2", amount: 6_50_000, delayRisk: 0.65 },
+    { customerIdx: 2, title: "Tata Projects Metro Viaduct Tilt Survey",      amount: 5_40_000, delayRisk: 0.08 },
+    { customerIdx: 3, title: "Adani Green Solar Topography 3D Scan",        amount: 4_80_000, delayRisk: 0.06 },
+    { customerIdx: 4, title: "JSW Steel Tailings Dam Inclinometer Array",   amount: 7_60_000, delayRisk: 0.10 },
+    { customerIdx: 5, title: "DMRC Tunnel Convergence Sensor Calibration",  amount: 3_90_000, delayRisk: 0.12 },
+    { customerIdx: 6, title: "Afcons Bridge Foundation Settlement Report",  amount: 4_50_000, delayRisk: 0.08 },
+    { customerIdx: 7, title: "RVNL Rail Alignment LiDAR Corridor Mapping",  amount: 5_80_000, delayRisk: 0.45 },
   ];
 
-  // Recent invoices / loan repayment schedules
-  for (let i = 0; i < 18; i++) {
-    const loan = blueChipLoans[i % blueChipLoans.length]!;
-    const customer = customers[loan.customer] ?? customers[0];
-    const issue = new Date(today.getFullYear(), today.getMonth() - Math.floor(rand(0, 6)), Math.floor(rand(1, 28)));
-    const due = new Date(issue.getTime() + 90 * 86400000); // 90-day loan repayment
-    const npaChance = Math.random();
-    const paid = npaChance > loan.delayRisk + 0.3;
-    const amount = Math.round(loan.amount * rand(0.3, 1.0));
+  // Past 16 settled invoices across the last 6 months
+  for (let i = 0; i < 16; i++) {
+    const proj = keyProjects[i % keyProjects.length]!;
+    const customer = customers[proj.customerIdx] ?? customers[0];
+    const issue = new Date(today.getFullYear(), today.getMonth() - Math.floor(rand(1, 6)), Math.floor(rand(1, 28)));
+    const due = new Date(issue.getTime() + (proj.delayRisk > 0.4 ? 60 : 30) * 86400000);
+    const amount = Math.round(proj.amount * rand(0.85, 1.15));
+    const paidDate = new Date(due.getTime() + rand(-4, 12) * 86400000);
 
     invoices.push({
       user_id: userId,
-      invoice_number: `HDFCL-${2024000 + i}`,
+      invoice_number: `GEO-INV-${2024000 + i}`,
       customer_id: customer?.id ?? null,
       issue_date: iso(issue),
       due_date: iso(due),
       amount,
-      tax_amount: 0, // Bank loans don't carry GST
-      status: paid ? "paid" : due < today ? "overdue" : "sent",
-      paid_date: paid ? iso(new Date(due.getTime() + rand(-5, 15) * 86400000)) : null,
+      tax_amount: Math.round(amount * 0.18), // 18% GST for technical services
+      status: "paid",
+      paid_date: iso(paidDate),
     });
   }
 
-  // Additional retail/SME invoices for agent diversity
-  for (let i = 18; i < 26; i++) {
-    const customer = customers.length ? pick(customers) : null;
-    const issue = new Date(today.getFullYear(), today.getMonth() - Math.floor(rand(0, 4)), Math.floor(rand(1, 28)));
-    const due = new Date(issue.getTime() + 45 * 86400000);
-    const paid = Math.random() < 0.55;
-    const amount = Math.round(rand(20 * CR, 180 * CR));
-
+  // Active / Current open invoices (demonstrates Invoice Agent aging & overdue risk)
+  // 1. NHAI overdue invoice (high risk, overdue by 15 days)
+  {
+    const nhaiCustomer = customers[1] ?? customers[0];
+    const issue = new Date(today.getFullYear(), today.getMonth() - 2, 10);
+    const due = new Date(today.getTime() - 15 * 86400000); // 15 days overdue
     invoices.push({
       user_id: userId,
-      invoice_number: `HDFCS-${2024000 + i}`,
-      customer_id: customer?.id ?? null,
+      invoice_number: `GEO-INV-1014`,
+      customer_id: nhaiCustomer?.id ?? null,
       issue_date: iso(issue),
       due_date: iso(due),
-      amount,
-      tax_amount: 0,
-      status: paid ? "paid" : due < today ? "overdue" : "sent",
-      paid_date: paid ? iso(new Date(due.getTime() + rand(-3, 20) * 86400000)) : null,
+      amount: 6_50_000,
+      tax_amount: Math.round(6_50_000 * 0.18),
+      status: "overdue",
+      paid_date: null,
+    });
+  }
+
+  // 2. RVNL overdue invoice (8 days overdue)
+  {
+    const rvnlCustomer = customers[7] ?? customers[0];
+    const issue = new Date(today.getFullYear(), today.getMonth() - 2, 20);
+    const due = new Date(today.getTime() - 8 * 86400000); // 8 days overdue
+    invoices.push({
+      user_id: userId,
+      invoice_number: `GEO-INV-1015`,
+      customer_id: rvnlCustomer?.id ?? null,
+      issue_date: iso(issue),
+      due_date: iso(due),
+      amount: 4_20_000,
+      tax_amount: Math.round(4_20_000 * 0.18),
+      status: "overdue",
+      paid_date: null,
+    });
+  }
+
+  // 3. L&T open invoice (due in 14 days, sent)
+  {
+    const ltCustomer = customers[0];
+    const issue = new Date(today.getFullYear(), today.getMonth(), 2);
+    const due = new Date(today.getTime() + 14 * 86400000);
+    invoices.push({
+      user_id: userId,
+      invoice_number: `GEO-INV-1016`,
+      customer_id: ltCustomer?.id ?? null,
+      issue_date: iso(issue),
+      due_date: iso(due),
+      amount: 8_20_000,
+      tax_amount: Math.round(8_20_000 * 0.18),
+      status: "sent",
+      paid_date: null,
+    });
+  }
+
+  // 4. Tata Projects open invoice (due in 22 days, sent)
+  {
+    const tataCustomer = customers[2] ?? customers[0];
+    const issue = new Date(today.getFullYear(), today.getMonth(), 5);
+    const due = new Date(today.getTime() + 22 * 86400000);
+    invoices.push({
+      user_id: userId,
+      invoice_number: `GEO-INV-1017`,
+      customer_id: tataCustomer?.id ?? null,
+      issue_date: iso(issue),
+      due_date: iso(due),
+      amount: 5_40_000,
+      tax_amount: Math.round(5_40_000 * 0.18),
+      status: "sent",
+      paid_date: null,
+    });
+  }
+
+  // 5. Adani Green open invoice (due in 28 days, sent)
+  {
+    const adaniCustomer = customers[3] ?? customers[0];
+    const issue = new Date(today.getFullYear(), today.getMonth(), 8);
+    const due = new Date(today.getTime() + 28 * 86400000);
+    invoices.push({
+      user_id: userId,
+      invoice_number: `GEO-INV-1018`,
+      customer_id: adaniCustomer?.id ?? null,
+      issue_date: iso(issue),
+      due_date: iso(due),
+      amount: 4_80_000,
+      tax_amount: Math.round(4_80_000 * 0.18),
+      status: "sent",
+      paid_date: null,
     });
   }
 
   await db.from("invoices").insert(invoices);
 
-  // ── Notifications — HDFC Bank specific alerts ─────────────────────────────
+  // ── Notifications — Geosense Specific AI Operational Signals ──────────────
   await db.from("notifications").insert([
     {
       user_id: userId,
       title: "GSTR-3B filing window opens soon",
       message:
-        "Your next GSTR-3B filing is due on the 20th. Estimated GST liability is visible in Reports. GST no: 27AAACH2702H1ZU.",
+        "Your upcoming GSTR-3B return is due on the 20th. Input tax credit is computed from vendor GST filings. GSTIN: 29AABCG7824K1Z2.",
       severity: "warning",
     },
     {
       user_id: userId,
-      title: "Duplicate Worldline payment detected",
+      title: "Duplicate Planet Labs billing detected",
       message:
-        "Worldline India Pvt Ltd was charged ₹14.80 Cr twice within 3 days. Verify with payment operations team.",
+        "Planet Labs Geospatial was billed ₹1,45,000 twice within 3 days. Expense Intelligence Agent flagged this for review.",
       severity: "critical",
     },
     {
       user_id: userId,
-      title: "Cash flow forecast refreshed",
+      title: "Strong liquidity & earnings milestone",
       message:
-        "The Cash Flow Agent updated the 3-month liquidity projection based on latest NII and provision data.",
+        "Cash Flow Agent projected positive runway exceeding 12 months. Monthly net earnings consistently sustained above ₹10 Lakh+.",
       severity: "info",
     },
     {
       user_id: userId,
-      title: "Adani Ports loan repayment — 12 days overdue",
+      title: "NHAI Phase 2 milestone payment overdue",
       message:
-        "A ₹650 Cr+ corporate loan to Adani Ports & SEZ has passed its due date. Invoice Agent risk score: HIGH.",
+        "Invoice #GEO-INV-1014 for ₹6,50,000 (+GST) is 15 days overdue. Invoice Agent risk score: HIGH. Automated reminder queued.",
       severity: "critical",
     },
     {
       user_id: userId,
-      title: "RBI CRR compliance — quarterly review",
+      title: "DGCA UAV Compliance & sensor calibration logged",
       message:
-        "Cash Reserve Ratio maintained at 4.5%. No penalty exposure. Regulatory Compliance Agent cleared.",
+        "Annual calibration logs and remote pilot certifications updated for 4 Matrice 350 LiDAR UAV units.",
       severity: "info",
     },
   ]);
-}
-
-export async function clearAllData() {
-  // localDb.clear() wipes the entire localStorage store in one shot.
-  // This catches rows inserted with no user_id (e.g. CSV imports via the
-  // Import page) as well as seeded rows — the per-table user_id filter was
-  // missing those rows silently.
-  localDb.clear();
 }

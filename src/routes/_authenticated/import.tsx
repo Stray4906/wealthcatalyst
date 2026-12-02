@@ -31,13 +31,13 @@ import {
 export const Route = createFileRoute("/_authenticated/import")({
   head: () => ({
     meta: [
-      { title: "Import data — CFO.ai" },
+      { title: "Import data — Wealth Catalyst" },
       {
         name: "description",
         content:
           "Import your books from Tally, Zoho Books, Winman, QuickBooks or any CSV export and let the AI CFO agents analyse them instantly.",
       },
-      { property: "og:title", content: "Import your accounting data — CFO.ai" },
+      { property: "og:title", content: "Import your accounting data — Wealth Catalyst" },
       {
         property: "og:description",
         content: "Bring Tally, Zoho, Winman or plain CSV exports into your AI CFO in seconds.",

@@ -80,11 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CFO.ai — Your 24×7 AI Chief Financial Officer" },
+      { title: "Wealth Catalyst — Autonomous AI Financial Intelligence" },
       {
         name: "description",
         content:
-          "CFO.ai gives small and medium businesses an AI CFO: cash flow forecasts, expense anomaly detection, invoice risk and a live business health score.",
+          "Wealth Catalyst delivers institutional-grade financial intelligence for enterprises: autonomous cash flow forecasting, expense anomaly surveillance, invoice risk modeling, and strategic advisory.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
