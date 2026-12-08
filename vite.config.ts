@@ -17,7 +17,7 @@ for (const [key, value] of Object.entries(env)) {
 
 // Detect preset from environment:
 // If building on Vercel (process.env.VERCEL is set) or NITRO_PRESET is specified, use that preset.
-const preset = process.env.NITRO_PRESET || (process.env.VERCEL ? "vercel" : undefined);
+const preset = process.env["NITRO_PRESET"] || (process.env["VERCEL"] ? "vercel" : undefined);
 
 export default defineConfig({
   tanstackStart: {
@@ -33,4 +33,3 @@ export default defineConfig({
       }
     : {}),
 });
-

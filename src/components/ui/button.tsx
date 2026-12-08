@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-zinc-950 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.4)] hover:brightness-105 active:brightness-95 active:scale-[0.99] transition-all",
+          "bg-primary text-primary-foreground font-semibold shadow-xs hover:bg-primary/90 active:scale-[0.99] transition-all",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 active:scale-[0.99]",
         outline:
@@ -18,7 +18,7 @@ const buttonVariants = cva(
         secondary:
           "border border-border/60 bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 active:scale-[0.99]",
         ghost: "hover:bg-muted/70 hover:text-foreground active:scale-[0.99]",
-        gold: "bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 shadow-[0_0_16px_rgba(212,175,55,0.15)]",
+        gold: "bg-primary/10 text-primary border border-primary/30 hover:bg-primary/15",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

@@ -28,11 +28,11 @@ export function WealthCatalystLogo({
       {/* Precision Geometric Gold Catalyst Emblem */}
       <div
         className={cn(
-          "relative grid place-items-center rounded-xl bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 p-[1px] shadow-[0_0_20px_-4px_rgba(212,175,55,0.4)] transition-transform duration-300 hover:scale-[1.03]",
+          "relative grid place-items-center rounded-xl border border-primary/35 bg-zinc-950 shadow-xs transition-transform duration-200 hover:scale-[1.02]",
           iconSize,
         )}
       >
-        <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-zinc-950">
+        <div className="flex h-full w-full items-center justify-center rounded-[11px]">
           <svg
             viewBox="0 0 32 32"
             fill="none"
@@ -40,12 +40,26 @@ export function WealthCatalystLogo({
             className="size-[62%]"
           >
             <defs>
-              <linearGradient id="wcGoldGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <linearGradient
+                id="wcGoldGrad"
+                x1="2"
+                y1="2"
+                x2="30"
+                y2="30"
+                gradientUnits="userSpaceOnUse"
+              >
                 <stop offset="0%" stopColor="#FCE588" />
                 <stop offset="45%" stopColor="#D4AF37" />
                 <stop offset="100%" stopColor="#AA7C11" />
               </linearGradient>
-              <linearGradient id="wcFacetGrad" x1="0" y1="16" x2="32" y2="16" gradientUnits="userSpaceOnUse">
+              <linearGradient
+                id="wcFacetGrad"
+                x1="0"
+                y1="16"
+                x2="32"
+                y2="16"
+                gradientUnits="userSpaceOnUse"
+              >
                 <stop offset="0%" stopColor="#FFF2B2" stopOpacity="0.9" />
                 <stop offset="100%" stopColor="#D4AF37" stopOpacity="0.4" />
               </linearGradient>
@@ -59,11 +73,7 @@ export function WealthCatalystLogo({
               strokeLinejoin="round"
             />
             {/* Catalyst Inner Dynamic Hex/Wings */}
-            <path
-              d="M8.5 12L16 7L23.5 12L16 17L8.5 12Z"
-              fill="url(#wcFacetGrad)"
-              opacity="0.9"
-            />
+            <path d="M8.5 12L16 7L23.5 12L16 17L8.5 12Z" fill="url(#wcFacetGrad)" opacity="0.9" />
             <path
               d="M16 17.5V27M8.5 12.5V20L16 24.5L23.5 20V12.5"
               stroke="url(#wcGoldGrad)"
@@ -79,12 +89,10 @@ export function WealthCatalystLogo({
         <div className="flex flex-col leading-none">
           <div className="flex items-center gap-1.5">
             <span
-              className={cn(
-                "font-extrabold tracking-tight text-foreground font-sans",
-                textSize,
-              )}
+              className={cn("font-extrabold tracking-tight text-foreground font-sans", textSize)}
             >
-              Wealth<span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent font-medium">Catalyst</span>
+              Wealth
+              <span className="text-gradient font-semibold">Catalyst</span>
             </span>
           </div>
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/80 mt-0.5">

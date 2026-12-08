@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, FileSpreadsheet, UploadCloud, X } from "lucide-react";
+import { CheckCircle2, FileSpreadsheet, Info, UploadCloud, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -14,7 +14,9 @@ import {
 } from "@/components/ui/select";
 import { PageHeader } from "@/components/app-shell";
 import { GlassPanel } from "@/components/kpi";
+import { useSnapshot } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { useWorkspace } from "@/lib/workspace-context";
 import {
   SOURCES,
   TARGETS,
@@ -22,6 +24,7 @@ import {
   buildRows,
   commitRows,
   detectTarget,
+  getSourcePreset,
   parseFile,
   type ParsedFile,
   type SourceId,
@@ -53,6 +56,8 @@ const NONE = "__none__";
 
 function ImportPage() {
   const queryClient = useQueryClient();
+  const { data: snapshot } = useSnapshot();
+  const { mode, organizationId, userId, role, canWrite } = useWorkspace();
   const inputRef = useRef<HTMLInputElement>(null);
   const [source, setSource] = useState<SourceId>("auto");
   const [parsed, setParsed] = useState<ParsedFile | null>(null);
@@ -63,39 +68,56 @@ function ImportPage() {
   const [imported, setImported] = useState<number | null>(null);
 
   const spec = TARGETS.find((t) => t.id === target)!;
+  const preset = getSourcePreset(source);
   const preview = useMemo(
-    () => (parsed ? buildRows(parsed, target, mapping) : null),
-    [parsed, target, mapping],
+    () =>
+      parsed ? buildRows(parsed, target, mapping, snapshot?.business?.industry, source) : null,
+    [parsed, target, mapping, snapshot?.business?.industry, source],
   );
 
   async function handleFile(file: File) {
     try {
-      const result = await parseFile(file);
+      const result = await parseFile(file, source);
       if (result.rows.length === 0) {
         toast.error("No readable rows found in that file");
         return;
       }
-      const guessed = detectTarget(result.headers);
+      const guessed = detectTarget(result.headers, source, result.rows);
       setParsed(result);
       setImported(null);
       setTarget(guessed);
-      setMapping(autoMap(result.headers, guessed));
+      setMapping(autoMap(result.headers, guessed, source));
       toast.success(`${result.rows.length} rows read from ${file.name}`);
     } catch {
       toast.error("Could not read that file. Try a CSV or Tally XML export.");
     }
   }
 
+  function changeSource(nextSource: SourceId) {
+    setSource(nextSource);
+    if (parsed) {
+      const guessed = detectTarget(parsed.headers, nextSource, parsed.rows);
+      setTarget(guessed);
+      setMapping(autoMap(parsed.headers, guessed, nextSource));
+      setImported(null);
+    }
+  }
+
   function changeTarget(next: TargetTable) {
     setTarget(next);
-    if (parsed) setMapping(autoMap(parsed.headers, next));
+    if (parsed) setMapping(autoMap(parsed.headers, next, source));
   }
 
   async function runImport() {
     if (!preview || preview.valid.length === 0) return;
     setBusy(true);
     try {
-      const count = await commitRows(target, preview.valid);
+      const count = await commitRows(target, preview.valid, {
+        mode,
+        organizationId,
+        userId,
+        role,
+      });
       await queryClient.invalidateQueries();
       setImported(count);
       toast.success(`Imported ${count} records into ${spec.label}`);
@@ -115,15 +137,19 @@ function ImportPage() {
         description="Bring in your books from Tally, Zoho Books, Winman, QuickBooks or any spreadsheet export — the agents start analysing immediately."
       />
 
-      <GlassPanel title="1 · Choose your source" subtitle="Only affects the hints we show — every format is parsed automatically">
+      <GlassPanel
+        title="1 · Choose your source"
+        subtitle="Configures source-specific parsing presets, date orders, and column mappings"
+      >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SOURCES.map((s) => (
             <button
               key={s.id}
               type="button"
-              onClick={() => setSource(s.id)}
+              onClick={() => changeSource(s.id)}
+              aria-pressed={source === s.id}
               className={cn(
-                "rounded-xl border p-3 text-left transition-all",
+                "rounded-xl border p-3 text-left transition-all cursor-pointer",
                 source === s.id
                   ? "border-primary bg-primary/5 shadow-[var(--shadow-soft)]"
                   : "border-border hover:border-primary/40",
@@ -134,9 +160,21 @@ function ImportPage() {
             </button>
           ))}
         </div>
+        <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-border/80 bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground">
+          <Info className="mt-0.5 size-4 shrink-0 text-primary" />
+          <div className="space-y-0.5">
+            <p className="font-semibold text-foreground">{preset.label} preset active</p>
+            {preset.mappingHints.map((hint) => (
+              <p key={hint}>{hint}</p>
+            ))}
+          </div>
+        </div>
       </GlassPanel>
 
-      <GlassPanel title="2 · Upload the export" subtitle="CSV, TSV or Tally XML · processed privately in your browser">
+      <GlassPanel
+        title="2 · Upload the export"
+        subtitle="CSV, TSV or Tally XML · processed privately in your browser"
+      >
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -200,7 +238,10 @@ function ImportPage() {
       </GlassPanel>
 
       {parsed && (
-        <GlassPanel title="3 · Map the columns" subtitle="We matched what we could — adjust anything that looks off">
+        <GlassPanel
+          title="3 · Map the columns"
+          subtitle={`Using ${preset.label} preset — adjust any field mapping if needed`}
+        >
           <div className="mb-4 max-w-xs">
             <Label className="mb-1.5 block text-xs">Import into</Label>
             <Select value={target} onValueChange={(v) => changeTarget(v as TargetTable)}>
@@ -286,7 +327,10 @@ function ImportPage() {
                 {preview.valid.slice(0, 8).map((row, i) => (
                   <tr key={i} className="border-t border-border/70">
                     {spec.fields.map((f) => (
-                      <td key={f.name} className="whitespace-nowrap px-3 py-2 text-muted-foreground">
+                      <td
+                        key={f.name}
+                        className="whitespace-nowrap px-3 py-2 text-muted-foreground"
+                      >
                         {String(row[f.name] ?? "—")}
                       </td>
                     ))}
@@ -306,9 +350,15 @@ function ImportPage() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button
               onClick={runImport}
-              disabled={busy || preview.valid.length === 0 || missingRequired.length > 0}
+              disabled={
+                !canWrite || busy || preview.valid.length === 0 || missingRequired.length > 0
+              }
             >
-              {busy ? "Importing…" : `Import ${preview.valid.length} records`}
+              {busy
+                ? "Importing…"
+                : !canWrite
+                  ? "Read-only role (CA)"
+                  : `Import ${preview.valid.length} records`}
             </Button>
             {imported !== null && (
               <span className="flex items-center gap-1.5 text-xs font-medium text-primary">

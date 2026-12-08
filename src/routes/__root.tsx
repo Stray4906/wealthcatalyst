@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { exitSandboxMode } from "@/lib/workspace-mode";
 
 function NotFoundComponent() {
   return (
@@ -127,8 +128,13 @@ function RootComponent() {
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+        exitSandboxMode();
+        queryClient.clear();
+      } else {
+        void queryClient.invalidateQueries();
+      }
       void router.invalidate();
-      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
     return () => data.subscription.unsubscribe();
   }, [queryClient, router]);

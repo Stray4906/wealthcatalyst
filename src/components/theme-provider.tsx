@@ -11,8 +11,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const stored = (window.localStorage.getItem("wealthcatalyst-theme") ??
-      window.localStorage.getItem("cfoai-theme")) as Theme | null;
+    const stored = window.localStorage.getItem("wealthcatalyst-theme") as Theme | null;
     const initial = stored ?? "dark";
     setTheme(initial);
   }, []);

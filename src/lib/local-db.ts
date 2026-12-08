@@ -4,7 +4,7 @@
  * page works without authentication. Data lives in localStorage.
  */
 
-const STORAGE_KEY = "cfo-ai-local-db";
+const STORAGE_KEY = "wealthcatalyst-local-db";
 
 export type Row = Record<string, unknown>;
 type Store = Record<string, Row[]>;
@@ -143,9 +143,7 @@ class QueryBuilder implements PromiseLike<Result<Row[] | Row | null>> {
   }
 
   then<TResult1 = Result<Row[] | Row | null>, TResult2 = never>(
-    onfulfilled?:
-      | ((value: Result<Row[] | Row | null>) => TResult1 | PromiseLike<TResult1>)
-      | null,
+    onfulfilled?: ((value: Result<Row[] | Row | null>) => TResult1 | PromiseLike<TResult1>) | null,
     onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null,
   ): PromiseLike<TResult1 | TResult2> {
     try {

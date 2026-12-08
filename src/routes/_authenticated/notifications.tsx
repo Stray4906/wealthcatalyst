@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/app-shell";
 import { EmptyState } from "@/components/kpi";
 import { useNotifications, useUpsertRow, useSnapshot } from "@/lib/queries";
+import { useWorkspace } from "@/lib/workspace-context";
 import { advisorAgent } from "@/lib/agents";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,8 @@ export const Route = createFileRoute("/_authenticated/notifications")({
       { title: "Alerts — Wealth Catalyst" },
       {
         name: "description",
-        content: "Proactive financial alerts raised by your AI CFO agents, from cash risk to overdue invoices.",
+        content:
+          "Proactive financial alerts raised by your AI CFO agents, from cash risk to overdue invoices.",
       },
       { property: "og:title", content: "Alerts — Wealth Catalyst" },
       { property: "og:description", content: "Never miss a financial risk signal again." },
@@ -29,6 +31,7 @@ export const Route = createFileRoute("/_authenticated/notifications")({
 function NotificationsPage() {
   const { data: notifications, isLoading } = useNotifications();
   const { data: snapshot } = useSnapshot();
+  const { canWrite } = useWorkspace();
   const upsert = useUpsertRow("notifications");
   const queryClient = useQueryClient();
 
@@ -50,9 +53,11 @@ function NotificationsPage() {
         title="Alerts"
         description="Your agents watch the books continuously and raise a flag the moment something changes."
         action={
-          <Button variant="outline" className="gap-2" onClick={markAllRead}>
-            <CheckCheck className="size-4" /> Mark all read
-          </Button>
+          canWrite ? (
+            <Button variant="outline" className="gap-2" onClick={markAllRead}>
+              <CheckCheck className="size-4" /> Mark all read
+            </Button>
+          ) : undefined
         }
       />
 
@@ -94,9 +99,11 @@ function NotificationsPage() {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">{n.title}</p>
                   {n.message && <p className="mt-1 text-sm text-muted-foreground">{n.message}</p>}
-                  <p className="mt-1 text-[11px] text-muted-foreground">{formatDate(n.created_at)}</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    {formatDate(n.created_at)}
+                  </p>
                 </div>
-                {!n.read && (
+                {canWrite && !n.read && (
                   <Button
                     size="sm"
                     variant="ghost"

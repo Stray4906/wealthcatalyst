@@ -15,7 +15,10 @@ export const Route = createFileRoute("/_authenticated/inventory")({
         content: "Track stock value, margins and reorder levels so working capital stays healthy.",
       },
       { property: "og:title", content: "Inventory — Wealth Catalyst" },
-      { property: "og:description", content: "Stock value and reorder alerts for working capital." },
+      {
+        property: "og:description",
+        content: "Stock value and reorder alerts for working capital.",
+      },
     ],
   }),
   component: InventoryPage,
@@ -24,10 +27,10 @@ export const Route = createFileRoute("/_authenticated/inventory")({
 const fields: Field[] = [
   { name: "name", label: "Item name", type: "text", required: true },
   { name: "sku", label: "SKU", type: "text" },
-  { name: "quantity", label: "Quantity", type: "number" },
-  { name: "unit_cost", label: "Unit cost", type: "number" },
-  { name: "unit_price", label: "Unit price", type: "number" },
-  { name: "reorder_level", label: "Reorder level", type: "number" },
+  { name: "quantity", label: "Quantity", type: "number", min: 0 },
+  { name: "unit_cost", label: "Unit cost", type: "number", min: 0 },
+  { name: "unit_price", label: "Unit price", type: "number", min: 0 },
+  { name: "reorder_level", label: "Reorder level", type: "number", min: 0 },
 ];
 
 function InventoryPage() {
@@ -54,11 +57,12 @@ function InventoryPage() {
         emptyTitle="No inventory items"
         emptyDescription="Add stock items to see how much working capital is locked in inventory."
         columns={[
-          { key: "name", header: "Item", render: (r) => r.name },
-          { key: "sku", header: "SKU", render: (r) => r.sku ?? "—" },
+          { key: "name", header: "Item", sortValue: (r) => r.name, render: (r) => r.name },
+          { key: "sku", header: "SKU", sortValue: (r) => r.sku ?? "", render: (r) => r.sku ?? "—" },
           {
             key: "qty",
             header: "Stock",
+            sortValue: (r) => Number(r.quantity),
             render: (r) =>
               Number(r.quantity) <= Number(r.reorder_level) ? (
                 <Badge variant="destructive">{r.quantity} · reorder</Badge>
@@ -69,6 +73,10 @@ function InventoryPage() {
           {
             key: "margin",
             header: "Margin",
+            sortValue: (r) =>
+              Number(r.unit_price) > 0
+                ? (Number(r.unit_price) - Number(r.unit_cost)) / Number(r.unit_price)
+                : -Infinity,
             render: (r) =>
               Number(r.unit_price) > 0
                 ? `${(((Number(r.unit_price) - Number(r.unit_cost)) / Number(r.unit_price)) * 100).toFixed(0)}%`
@@ -78,6 +86,7 @@ function InventoryPage() {
             key: "value",
             header: "Stock value",
             className: "text-right num font-semibold",
+            sortValue: (r) => Number(r.quantity) * Number(r.unit_cost),
             render: (r) => formatCurrency(Number(r.quantity) * Number(r.unit_cost), currency),
           },
         ]}

@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Wealth Catalyst design system — Stripe-inspired Black & Gold luxury fintech.
- * Deep carbon obsidian surfaces, crisp 1px borders, warm champagne/imperial gold accents,
- * soft ambient glows, and razor-sharp typographic hierarchy.
+ * Wealth Catalyst design system — Mercury/Ramp/Linear-inspired institutional fintech.
+ * Crisp 1px hairlines, restrained obsidian & burnished gold accents, clean surface contrast,
+ * and WCAG-compliant semantic tokens across both Light and Dark themes.
  */
 
 @theme inline {
@@ -75,125 +75,122 @@
   --popover: #FFFFFF;
   --popover-foreground: #0D0E12;
 
-  /* Rich Metallic Gold / Amber */
-  --primary: #C69214;
-  --primary-foreground: #000000;
-  --primary-soft: rgba(198, 146, 20, 0.09);
-  --primary-glow: #E5B23B;
+  /* Rich Metallic Gold / Amber (WCAG AA >= 5:1 on #FBFBFC and #FFFFFF) */
+  --primary: #825800;
+  --primary-foreground: #FFFFFF;
+  --primary-soft: rgba(130, 88, 0, 0.08);
+  --primary-glow: #B37E08;
 
   --secondary: #F4F5F7;
   --secondary-foreground: #18191E;
   --muted: #F2F3F5;
-  --muted-foreground: #606470;
-  --accent: rgba(198, 146, 20, 0.08);
-  --accent-foreground: #9A6F09;
+  --muted-foreground: #585C68;
+  --accent: rgba(130, 88, 0, 0.08);
+  --accent-foreground: #664400;
 
-  --destructive: #E13434;
+  --destructive: #BF2222;
   --destructive-foreground: #FFFFFF;
-  --success: #109655;
+  --success: #0B6B3B;
   --success-foreground: #FFFFFF;
-  --warning: #D9822B;
-  --warning-foreground: #1A1208;
+  --warning: #945208;
+  --warning-foreground: #FFFFFF;
 
-  --border: #E5E7EB;
-  --input: #E2E4E9;
-  --ring: #C69214;
+  --border: #E4E6EC;
+  --input: #DFE2E8;
+  --ring: #825800;
 
   /* Chart palette: Gold, Warm Amber, Emerald, Slate Blue, Bronze */
-  --chart-1: #C69214;
-  --chart-2: #E5B23B;
-  --chart-3: #109655;
+  --chart-1: #B37E08;
+  --chart-2: #D49B24;
+  --chart-3: #0E8047;
   --chart-4: #4F637D;
   --chart-5: #A86522;
 
-  --sidebar: #F7F8FA;
+  --sidebar: #F6F7F9;
   --sidebar-foreground: #1E2028;
-  --sidebar-primary: #C69214;
-  --sidebar-primary-foreground: #000000;
-  --sidebar-accent: rgba(198, 146, 20, 0.1);
-  --sidebar-accent-foreground: #835D04;
-  --sidebar-border: #E8EAEF;
-  --sidebar-ring: #C69214;
+  --sidebar-primary: #825800;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(130, 88, 0, 0.09);
+  --sidebar-accent-foreground: #664400;
+  --sidebar-border: #E5E7ED;
+  --sidebar-ring: #825800;
 
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --glass-border: rgba(229, 231, 235, 0.8);
-  --gradient-primary: linear-gradient(135deg, #DFB343 0%, #C69214 50%, #9A6F09 100%);
-  --gradient-gold-subtle: linear-gradient(180deg, rgba(212, 175, 55, 0.06) 0%, transparent 100%);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: #E4E6EC;
+  --gradient-primary: linear-gradient(135deg, #996800 0%, #825800 55%, #5E3F00 100%);
+  --gradient-gold-subtle: linear-gradient(180deg, rgba(130, 88, 0, 0.04) 0%, transparent 100%);
   --gradient-canvas: radial-gradient(
-      120% 85% at 15% -10%,
-      rgba(212, 175, 55, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(100% 70% at 95% 5%, rgba(198, 146, 20, 0.05), transparent 50%);
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lift: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 16px 32px -8px rgba(0, 0, 0, 0.08);
-  --shadow-glow: 0 12px 36px -10px rgba(198, 146, 20, 0.35);
+    90% 50% at 50% -15%,
+    rgba(130, 88, 0, 0.035),
+    transparent 65%
+  );
+  --shadow-soft: 0 1px 2px rgba(13, 14, 18, 0.04), 0 1px 3px rgba(13, 14, 18, 0.03);
+  --shadow-lift: 0 2px 6px rgba(13, 14, 18, 0.05), 0 10px 24px -8px rgba(13, 14, 18, 0.08);
+  --shadow-glow: 0 1px 2px rgba(13, 14, 18, 0.05);
 }
 
-/* Dark theme: Obsidian Carbon Black, Stripe-style micro-borders, deep metallic 24k gold highlights */
+/* Dark theme: Obsidian Carbon Black, crisp 1px institutional borders, restrained gold accents */
 .dark {
   --background: #090A0D;
   --foreground: #F4F5F6;
 
-  --card: #0F1115;
+  --card: #0F1116;
   --card-foreground: #F4F5F6;
-  --popover: #13151B;
+  --popover: #14171E;
   --popover-foreground: #F4F5F6;
 
-  /* Radiant Imperial Gold */
+  /* Burnished Imperial Gold */
   --primary: #D4AF37;
   --primary-foreground: #090A0D;
-  --primary-soft: rgba(212, 175, 55, 0.12);
-  --primary-glow: #F3CE5E;
+  --primary-soft: rgba(212, 175, 55, 0.11);
+  --primary-glow: #E8C458;
 
   --secondary: #171920;
   --secondary-foreground: #F0F1F3;
   --muted: #15171D;
   --muted-foreground: #9499A8;
-  --accent: rgba(212, 175, 55, 0.14);
+  --accent: rgba(212, 175, 55, 0.12);
   --accent-foreground: #F5D26A;
 
-  --destructive: #F85149;
+  --destructive: #FF6B63;
   --destructive-foreground: #090A0D;
-  --success: #2EA043;
+  --success: #3FB950;
   --success-foreground: #090A0D;
   --warning: #E3B341;
   --warning-foreground: #090A0D;
 
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
   --ring: #D4AF37;
 
-  /* Stripe-like high-contrast charts */
+  /* High-contrast institutional charts */
   --chart-1: #D4AF37;
-  --chart-2: #F0CF65;
-  --chart-3: #2EA043;
+  --chart-2: #E8C458;
+  --chart-3: #3FB950;
   --chart-4: #79869C;
   --chart-5: #E27D60;
 
-  --sidebar: #0C0D11;
+  --sidebar: #0B0C10;
   --sidebar-foreground: #ECEEF2;
   --sidebar-primary: #D4AF37;
   --sidebar-primary-foreground: #090A0D;
-  --sidebar-accent: rgba(212, 175, 55, 0.12);
-  --sidebar-accent-foreground: #FCE588;
-  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-accent: rgba(212, 175, 55, 0.11);
+  --sidebar-accent-foreground: #F5D26A;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
   --sidebar-ring: #D4AF37;
 
-  --glass-bg: rgba(15, 17, 21, 0.72);
-  --glass-border: rgba(212, 175, 55, 0.15);
-  --gradient-primary: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #9E7D17 100%);
-  --gradient-gold-subtle: linear-gradient(180deg, rgba(212, 175, 55, 0.07) 0%, transparent 100%);
+  --glass-bg: rgba(15, 17, 22, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --gradient-primary: linear-gradient(135deg, #F3D97D 0%, #D4AF37 55%, #A6841B 100%);
+  --gradient-gold-subtle: linear-gradient(180deg, rgba(212, 175, 55, 0.04) 0%, transparent 100%);
   --gradient-canvas: radial-gradient(
-      120% 85% at 15% -10%,
-      rgba(212, 175, 55, 0.09),
-      transparent 60%
-    ),
-    radial-gradient(100% 70% at 95% 5%, rgba(243, 206, 94, 0.05), transparent 50%),
-    radial-gradient(80% 60% at 50% 100%, rgba(15, 17, 21, 0.9), #090A0D);
-  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
-  --shadow-lift: 0 4px 8px rgba(0, 0, 0, 0.5), 0 20px 40px -12px rgba(0, 0, 0, 0.75);
-  --shadow-glow: 0 0 40px -10px rgba(212, 175, 55, 0.28);
+    90% 50% at 50% -15%,
+    rgba(212, 175, 55, 0.04),
+    transparent 65%
+  );
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 @layer base {
@@ -239,10 +236,14 @@
 }
 
 @utility surface-gold {
-  background: linear-gradient(180deg, var(--color-card) 0%, color-mix(in srgb, var(--color-card) 95%, #D4AF37) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: linear-gradient(
+    180deg,
+    var(--color-card) 0%,
+    color-mix(in srgb, var(--color-card) 96%, var(--color-primary)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 26%, var(--color-border));
   border-radius: var(--radius-xl);
-  box-shadow: 0 4px 20px -8px rgba(212, 175, 55, 0.15);
+  box-shadow: var(--shadow-soft);
 }
 
 @utility canvas-gradient {
@@ -261,7 +262,7 @@
 }
 
 @utility border-gold-subtle {
-  border-color: rgba(212, 175, 55, 0.2);
+  border-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
 }
 
 @utility num {
